@@ -15,6 +15,7 @@ See `README.md` for full software inventory; `install.sh` is canonical list. Ite
 - **Claude Code**: Anthropic CLI for AI coding
 - **Codex**: OpenAI terminal coding agent
 - **Neovim**: Editor, Lua config
+- **Ollama**: Local LLM server, run as LaunchAgent; model list in `ollama/models.txt`
 - **uv**: Python package runner (launch Docker MCP server via `uvx`)
 - **Zsh + Oh-My-Zsh + Spaceship**: Shell env, custom prompt + plugins
 
@@ -42,6 +43,7 @@ make install
 4. Pick Nerd Font in iTerm2 (Preferences → Profiles → Text)
 5. Set up Claude Code (symlinks + MCP servers): `make claude`
 6. Set up Codex (symlinks + MCP servers): `make codex`
+7. Set up Ollama (server + models): `make ollama`
 
 ### Maintenance Commands
 - `make install` - Install/update dotfiles
@@ -50,6 +52,7 @@ make install
 - `make asdf-clean` - Remove unused asdf installs
 - `make claude` - Set up Claude Code: symlinks + MCP servers
 - `make codex` - Set up Codex: symlinks + MCP servers
+- `make ollama` - Set up Ollama: LaunchAgent + pull models from `ollama/models.txt`
 - `make help` - Show all commands
 
 ## Folder Structure
@@ -68,6 +71,10 @@ make install
 - `/git/` - Git configs for different contexts
   - Includes org-specific gitconfig files
 - `/neovim/` - Neovim config in Lua
+- `/ollama/` - Local LLMs
+  - `setup.sh` - Install formula, load LaunchAgent, pull models (run via `make ollama`)
+  - `com.sgoettschkes.ollama.plist` - LaunchAgent template with server env (context length, KV cache, keep-alive). Rendered into `~/Library/LaunchAgents/`, not symlinked
+  - `models.txt` - Models to pull, one `<alias> <tag>` per line (`ollama run small` / `big`)
 - `/rectangle/` - Rectangle window manager settings
   - Must import manually through app
 - `/ssh/` - SSH configs for various systems

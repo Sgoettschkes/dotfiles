@@ -1,0 +1,10 @@
+# Models pulled by `make ollama`: one "<alias> <ollama tag>" per line.
+# The alias (`ollama run small`) is an `ollama cp` of the tag, refreshed on every run.
+# Sized for 24 GB Macs: Metal caps GPU memory at ~17.8 GiB, and a loaded model's
+# memory is taken from everything else running.
+
+# ~8 GB, ~17 tok/s on M2 (MLX). Chat, product, design, UX writing; tools, thinking, vision
+small qwen3.5:9b
+# ~18 GB, ~7 tok/s on M2 (MLX). Hard coding and reasoning; squeezes other apps, unloads after 2 min idle.
+# Not qwen3.6: its GGUF fails in Ollama 0.40.19's llama-server (rope.dimension_sections has 3 entries, needs 4)
+big qwen3.8:27b

@@ -1,7 +1,7 @@
 # Makefile for dotfiles management
 # Run 'make help' for usage information
 
-.PHONY: help install clean asdf asdf-clean claude codex
+.PHONY: help install clean asdf asdf-clean claude codex ollama
 
 # Default target
 .DEFAULT_GOAL := help
@@ -42,3 +42,7 @@ claude: ## Set up Claude Code: symlinks + MCP servers
 codex: ## Set up Codex: symlinks + MCP servers
 	@echo "$(YELLOW)Setting up Codex...$(NC)"
 	@./codex/setup.sh
+
+ollama: ## Set up Ollama: LaunchAgent + models
+	@echo "$(YELLOW)Setting up Ollama...$(NC)"
+	@./ollama/setup.sh

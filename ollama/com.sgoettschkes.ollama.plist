@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- File managed by Sgoettschkes/dotfiles. Template: ollama/setup.sh fills in __OLLAMA_BIN__ and __HOME__. -->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.sgoettschkes.ollama</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>__OLLAMA_BIN__</string>
+        <string>serve</string>
+    </array>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>OLLAMA_HOST</key>
+        <string>127.0.0.1:11434</string>
+        <key>OLLAMA_FLASH_ATTENTION</key>
+        <string>1</string>
+        <!-- Halves KV cache memory with negligible quality loss -->
+        <key>OLLAMA_KV_CACHE_TYPE</key>
+        <string>q8_0</string>
+        <!-- Ollama defaults to 4k below 24 GiB of VRAM, too short for coding agents -->
+        <key>OLLAMA_CONTEXT_LENGTH</key>
+        <string>16384</string>
+        <!-- Two of the large models together exceed GPU memory and spill to CPU -->
+        <key>OLLAMA_MAX_LOADED_MODELS</key>
+        <string>1</string>
+        <!-- Short: a loaded model holds most of a 24 GB Mac's memory -->
+        <key>OLLAMA_KEEP_ALIVE</key>
+        <string>2m</string>
+    </dict>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>StandardOutPath</key>
+    <string>__HOME__/.ollama/logs/server.log</string>
+    <key>StandardErrorPath</key>
+    <string>__HOME__/.ollama/logs/server.log</string>
+</dict>
+</plist>

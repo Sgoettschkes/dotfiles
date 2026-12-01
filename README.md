@@ -164,6 +164,16 @@ codex plugin add ponytail@ponytail
 
 Ponytail ship two lifecycle hooks. Review and trust them via `/hooks` in Codex, then start new thread.
 
+### Ollama
+
+Run `make ollama` per machine (not part of `make install`: models are several GB each). Install `ollama` formula, run `ollama serve` as LaunchAgent `com.sgoettschkes.ollama`, pull every model in `ollama/models.txt`. Rerun update models; models installed but not listed get printed, not removed.
+
+**LaunchAgent, not `brew services`.** Formula's service fix env (flash attention + q8_0 KV cache only). Own plist in `ollama/com.sgoettschkes.ollama.plist` carry full server env: localhost only, 16k context, one loaded model, 2 min keep-alive. Template rendered into `~/Library/LaunchAgents/` (binary path differ per machine). After plist edit: rerun `make ollama`. Logs: `~/.ollama/logs/server.log`.
+
+Models (and what each is for) listed in `ollama/models.txt` as `<alias> <tag>`: `ollama run small` (fast, ~8 GB) or `ollama run big` (slow, ~18 GB). Alias = `ollama cp` of tag, share blobs, no extra disk; recopied every run because alias keep pointing at old manifest after pull. Sized for 24 GB Macs: Metal cap GPU memory at ~17.8 GiB, and loaded model's memory taken from all other apps — `big` squeeze them, so unload early with `ollama stop big`.
+
+Add/remove model: edit `ollama/models.txt`, run `make ollama`, `ollama rm <model>` (and its alias) for dropped ones.
+
 ### asdf
 
 After install script, install all asdf plugins and tools:
