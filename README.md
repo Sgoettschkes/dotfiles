@@ -126,6 +126,24 @@ claude plugin marketplace add oliver-kriska/claude-elixir-phoenix
 claude plugin install elixir-phoenix@oliver-kriska
 ```
 
+### Claude Code memory
+
+Repo memories live in `.claude/memories/` (tracked, so public); private ones in gitignored `.claude/memories/local/`. Per machine, create both local files:
+
+`.claude/settings.local.json` (ignored by global gitignore):
+
+```json
+{ "autoMemoryDirectory": "~/.dotfiles/.claude/memories" }
+```
+
+`CLAUDE.local.md`:
+
+```markdown
+This repo is public. Private memories (personal relationships, health, addresses, account ids, private mail/calendar contents, anything machine-specific) go into `.claude/memories/local/`, indexed below instead of in `MEMORY.md`. Unsure? Ask.
+
+- [Title](.claude/memories/local/file.md) — hook
+```
+
 ### Codex setup
 
 Run `make codex` per machine. Symlink `AGENTS.md` into `~/.codex`, then register MCP servers via `codex mcp add` (none configured yet — add `register` calls in `codex/setup.sh`). Like `make claude`, skip MCPs already registered. Verify with `codex mcp list`.
