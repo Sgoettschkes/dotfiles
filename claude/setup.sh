@@ -1,6 +1,5 @@
 #!/bin/bash
 
-# File managed by Sgoettschkes/dotfiles
 # Sets up Claude Code: symlinks config + skills, then registers MCP servers
 
 set -e

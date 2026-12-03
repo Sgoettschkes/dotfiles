@@ -1,6 +1,5 @@
 #!/bin/bash
 
-# File managed by Sgoettschkes/dotfiles
 # Cleanup script to remove dotfile symlinks
 
 set -e

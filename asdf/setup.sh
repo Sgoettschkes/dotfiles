@@ -1,6 +1,5 @@
 #!/bin/bash
 
-# File managed by Sgoettschkes/dotfiles
 # Setup script for asdf plugins and tools
 
 # Don't exit on errors - we want to continue if one tool fails

@@ -1,6 +1,3 @@
-# File managed by Sgoettschkes/dotfiles
-# Do not change
-
 # Development tools
 alias dc='docker compose'
 alias k=kubectl

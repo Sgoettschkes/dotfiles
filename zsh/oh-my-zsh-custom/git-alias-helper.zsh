@@ -1,6 +1,3 @@
-# File managed by Sgoettschkes/dotfiles
-# Do not change
-
 # Unalias g if it exists (from oh-my-zsh git plugin)
 unalias g 2>/dev/null
 

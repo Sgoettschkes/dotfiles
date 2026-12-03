@@ -1,6 +1,5 @@
 #!/bin/bash
 
-# File managed by Sgoettschkes/dotfiles
 # Sets up Ollama: installs the formula, runs the server as a LaunchAgent with
 # the env from com.sgoettschkes.ollama.plist, then pulls every model in models.txt
 

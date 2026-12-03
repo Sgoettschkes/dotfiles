@@ -1,7 +1,5 @@
 #!/bin/bash
 
-# File managed by Sgoettschkes/dotfiles
-
 set -e
 
 # Colors for output

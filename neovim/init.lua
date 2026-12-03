@@ -1,6 +1,3 @@
--- File managed by Sgoettschkes/dotfiles
--- Do not change
-
 -- Picked from https://github.com/nvim-lua/kickstart.nvim/blob/6ba2408cdf5eb7a0e4b62c7d6fab63b64dd720f6/init.lua
 
 -- Set <space> as the leader key

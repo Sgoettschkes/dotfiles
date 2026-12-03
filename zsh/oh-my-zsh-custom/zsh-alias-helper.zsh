@@ -1,6 +1,3 @@
-# File managed by Sgoettschkes/dotfiles
-# Do not change
-
 # Zsh command wrapper function to suggest aliases
 alias_suggestion_preexec() {
     # Skip if we're in completion context or no command provided

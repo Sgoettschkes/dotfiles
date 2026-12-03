@@ -1,6 +1,5 @@
 #!/bin/bash
 
-# File managed by Sgoettschkes/dotfiles
 # Sets up Codex: symlinks AGENTS.md into ~/.codex
 #
 # config.toml is intentionally NOT symlinked: Codex rewrites it at runtime

@@ -1,6 +1,3 @@
-<!-- File managed by Sgoettschkes/dotfiles -->
-<!-- Do not change -->
-
 # Global guidelines
 
 ## General

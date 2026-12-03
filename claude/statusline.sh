@@ -1,5 +1,4 @@
 #!/bin/bash
-# File managed by Sgoettschkes/dotfiles
 # Claude Code statusline: default context (dir, git branch, model) + caveman badge.
 
 INPUT=$(cat)
