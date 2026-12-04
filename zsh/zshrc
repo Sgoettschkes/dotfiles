@@ -54,6 +54,20 @@ pgstatus() {
     pg_ctl status
 }
 
+# cd into the worktree that has the branch checked out, e.g. a PR branch
+wt() {
+    local dir
+    dir=$(git worktree list --porcelain | awk -v ref="branch refs/heads/$1" '
+        /^worktree / { dir = substr($0, 10) }
+        $0 == ref { print dir; exit }
+    ')
+    if [ -z "$1" ] || [ -z "$dir" ]; then
+        echo "No worktree for branch: $1" >&2
+        return 1
+    fi
+    cd "$dir"
+}
+
 # Only on machines with Aikido, otherwise tools fail on the missing CA files
 if [ -d "/Library/Application Support/AikidoSecurity" ]; then
 # aikido-endpoint-cert-config-start
