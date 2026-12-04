@@ -24,6 +24,7 @@ Install script auto-install:
 - Google Workspace CLI (`gws`)
 - Homebrew
 - iTerm2 (macOS only)
+- Mistral Vibe (`vibe`, Mistral terminal coding agent)
 - Neovim
 - Oh My Zsh
 - ripgrep
@@ -181,6 +182,12 @@ codex plugin add ponytail@ponytail
 ```
 
 Ponytail ship two lifecycle hooks. Review and trust them via `/hooks` in Codex, then start new thread.
+
+### Mistral Vibe setup
+
+Run `make vibe` per machine. Symlink `vibe/AGENTS.md` and `vibe/config.toml` into `~/.vibe`.
+
+`config.toml` symlink safe, unlike Claude `settings.json`: Vibe resolve path before atomic write, so in-app setting changes land in repo file. Review with `git diff`. MCP servers go in same file as `[[mcp_servers]]`. Keep secrets out; API key belong in untracked `~/.vibe/.env`. Rest of `~/.vibe` (caches, history, logs, `trusted_folders.toml`) = machine-local runtime state.
 
 ### Ollama
 

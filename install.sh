@@ -67,6 +67,7 @@ BREW_FORMULAE=(
     gh
     git
     googleworkspace-cli
+    mistral-vibe
     neovim
     ripgrep
     tree-sitter-cli
@@ -176,6 +177,7 @@ echo "2. Import Rectangle settings from: $DOTFILES_DIR/rectangle/config.json"
 echo "3. Configure local SSH overrides in: ~/.ssh/config.local (not tracked in Git)"
 echo "4. Set up Claude Code (symlinks + MCP servers): make claude"
 echo "5. Set up Codex (symlinks + MCP servers): make codex"
-echo "6. Set up Ollama (server + models, several GB): make ollama"
+echo "6. Set up Mistral Vibe (symlinks): make vibe"
+echo "7. Set up Ollama (server + models, several GB): make ollama"
 echo
 echo -e "${YELLOW}Note: If any existing files were backed up, they have .backup extension${NC}"

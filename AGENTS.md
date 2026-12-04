@@ -14,6 +14,7 @@ See `README.md` for full software inventory; `install.sh` is canonical list. Ite
 - **asdf**: Version manager for languages + tools (Node.js, Python, Ruby, etc.)
 - **Claude Code**: Anthropic CLI for AI coding
 - **Codex**: OpenAI terminal coding agent
+- **Mistral Vibe**: Mistral terminal coding agent
 - **Neovim**: Editor, Lua config
 - **Ollama**: Local LLM server, run as LaunchAgent; model list in `ollama/models.txt`
 - **uv**: Python package runner (launch Docker MCP server via `uvx`)
@@ -43,7 +44,8 @@ make install
 4. Pick Nerd Font in iTerm2 (Preferences → Profiles → Text)
 5. Set up Claude Code (symlinks + MCP servers): `make claude`
 6. Set up Codex (symlinks + MCP servers): `make codex`
-7. Set up Ollama (server + models): `make ollama`
+7. Set up Mistral Vibe (symlinks): `make vibe`
+8. Set up Ollama (server + models): `make ollama`
 
 ### Maintenance Commands
 - `make install` - Install/update dotfiles
@@ -52,6 +54,7 @@ make install
 - `make asdf-clean` - Remove unused asdf installs
 - `make claude` - Set up Claude Code: symlinks + MCP servers
 - `make codex` - Set up Codex: symlinks + MCP servers
+- `make vibe` - Set up Mistral Vibe: symlinks
 - `make ollama` - Set up Ollama: LaunchAgent + pull models from `ollama/models.txt`
 - `make help` - Show all commands
 
@@ -71,6 +74,10 @@ make install
 - `/git/` - Git configs for different contexts
   - Includes org-specific gitconfig files
 - `/neovim/` - Neovim config in Lua
+- `/vibe/` - Global Mistral Vibe config
+  - `AGENTS.md` - Global instructions (symlinked to `~/.vibe/AGENTS.md`), separate from Codex one
+  - `config.toml` - Settings + `[[mcp_servers]]` (symlinked to `~/.vibe/config.toml`). Vibe write through symlink, so in-app changes show in `git diff`. No secrets; API key in untracked `~/.vibe/.env`
+  - `setup.sh` - Symlink both into `~/.vibe` (run via `make vibe`)
 - `/ollama/` - Local LLMs
   - `setup.sh` - Install formula, load LaunchAgent, pull models (run via `make ollama`)
   - `com.sgoettschkes.ollama.plist` - LaunchAgent template with server env (context length, KV cache, keep-alive). Rendered into `~/Library/LaunchAgents/`, not symlinked
