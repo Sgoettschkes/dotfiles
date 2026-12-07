@@ -1,0 +1,21 @@
+{
+  "name": "dotfiles",
+  "owner": {
+    "name": "Sebastian Göttschkes"
+  },
+  "metadata": {
+    "description": "Personal Claude Code plugins from ~/.dotfiles"
+  },
+  "plugins": [
+    {
+      "name": "sgoettschkes-dev",
+      "description": "Dev workflow, daily log, Claude config upkeep",
+      "source": "./sgoettschkes-dev"
+    },
+    {
+      "name": "sgoettschkes-gtd",
+      "description": "GTD: inboxes, projects, weekly review across Nirvana, Obsidian, Drive, Gmail",
+      "source": "./sgoettschkes-gtd"
+    }
+  ]
+}

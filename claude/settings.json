@@ -41,8 +41,8 @@
       "mcp__home-assistant__ha_list_floors_areas",
       "mcp__home-assistant__ha_list_services",
       "mcp__home-assistant__ha_search",
-      "mcp__nirvana__get_inbox",
-      "mcp__nirvana__get_tasks",
+      "mcp__plugin_sgoettschkes-gtd_nirvana__get_inbox",
+      "mcp__plugin_sgoettschkes-gtd_nirvana__get_tasks",
       "mcp__obsidian__list_directory",
       "mcp__obsidian__read_note",
       "mcp__obsidian__search_notes"
@@ -151,14 +151,22 @@
     ]
   },
   "enabledPlugins": {
-    "claude-security@claude-plugins-official": true,
-    "elixir-phoenix@oliver-kriska": true
+    "claude-security@claude-plugins-official": false,
+    "elixir-phoenix@oliver-kriska": false,
+    "sgoettschkes-dev@dotfiles": false,
+    "sgoettschkes-gtd@dotfiles": false
   },
   "extraKnownMarketplaces": {
     "oliver-kriska": {
       "source": {
         "source": "github",
         "repo": "oliver-kriska/claude-elixir-phoenix"
+      }
+    },
+    "dotfiles": {
+      "source": {
+        "source": "directory",
+        "path": "/Users/sebastian/.dotfiles/claude/plugins"
       }
     }
   },

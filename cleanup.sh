@@ -89,15 +89,6 @@ echo
 echo "Cleaning Claude configuration..."
 remove_symlink "$HOME/.claude/CLAUDE.md" "Claude CLAUDE.md"
 remove_symlink "$HOME/.claude/settings.json" "Claude settings.json"
-remove_symlink "$HOME/.claude/skills/sgoettschkes-log-task" "sgoettschkes-log-task skill"
-remove_symlink "$HOME/.claude/skills/sgoettschkes-dev-start-work" "sgoettschkes-dev-start-work skill"
-remove_symlink "$HOME/.claude/skills/sgoettschkes-log-post-eod" "sgoettschkes-log-post-eod skill"
-remove_symlink "$HOME/.claude/skills/sgoettschkes-gtd-clear-inboxes" "sgoettschkes-gtd-clear-inboxes skill"
-remove_symlink "$HOME/.claude/skills/sgoettschkes-gtd-create-project" "sgoettschkes-gtd-create-project skill"
-remove_symlink "$HOME/.claude/skills/sgoettschkes-gtd-finish-project" "sgoettschkes-gtd-finish-project skill"
-remove_symlink "$HOME/.claude/skills/sgoettschkes-gtd-sync-projects" "sgoettschkes-gtd-sync-projects skill"
-remove_symlink "$HOME/.claude/skills/sgoettschkes-gtd-weekly-review" "sgoettschkes-gtd-weekly-review skill"
-remove_symlink "$HOME/.claude/skills/sgoettschkes-claude-unify-settings" "sgoettschkes-claude-unify-settings skill"
 echo
 
 # Codex configuration

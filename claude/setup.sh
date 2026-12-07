@@ -1,6 +1,7 @@
 #!/bin/bash
 
-# Sets up Claude Code: symlinks config + skills, then registers MCP servers
+# Sets up Claude Code: symlinks CLAUDE.md, seeds settings.json, installs plugins.
+# Plugins are installed globally but disabled; projects enable what they need.
 
 set -e
 
@@ -42,19 +43,6 @@ if [ ! -e "$HOME/.claude/settings.json" ]; then
 else
     echo -e "${YELLOW}• $HOME/.claude/settings.json exists — left untouched${NC}"
 fi
-mkdir -p "$HOME/.claude/skills"
-create_symlink "$DOTFILES_DIR/claude/skills/sgoettschkes-log-task" "$HOME/.claude/skills/sgoettschkes-log-task"
-create_symlink "$DOTFILES_DIR/claude/skills/sgoettschkes-dev-start-work" "$HOME/.claude/skills/sgoettschkes-dev-start-work"
-create_symlink "$DOTFILES_DIR/claude/skills/sgoettschkes-dev-finish-work" "$HOME/.claude/skills/sgoettschkes-dev-finish-work"
-create_symlink "$DOTFILES_DIR/claude/skills/sgoettschkes-log-post-eod" "$HOME/.claude/skills/sgoettschkes-log-post-eod"
-create_symlink "$DOTFILES_DIR/claude/skills/sgoettschkes-log-archive-month" "$HOME/.claude/skills/sgoettschkes-log-archive-month"
-create_symlink "$DOTFILES_DIR/claude/skills/sgoettschkes-gtd-clear-inboxes" "$HOME/.claude/skills/sgoettschkes-gtd-clear-inboxes"
-create_symlink "$DOTFILES_DIR/claude/skills/sgoettschkes-gtd-create-project" "$HOME/.claude/skills/sgoettschkes-gtd-create-project"
-create_symlink "$DOTFILES_DIR/claude/skills/sgoettschkes-gtd-finish-project" "$HOME/.claude/skills/sgoettschkes-gtd-finish-project"
-create_symlink "$DOTFILES_DIR/claude/skills/sgoettschkes-gtd-sync-projects" "$HOME/.claude/skills/sgoettschkes-gtd-sync-projects"
-create_symlink "$DOTFILES_DIR/claude/skills/sgoettschkes-gtd-weekly-review" "$HOME/.claude/skills/sgoettschkes-gtd-weekly-review"
-create_symlink "$DOTFILES_DIR/claude/skills/sgoettschkes-claude-unify-settings" "$HOME/.claude/skills/sgoettschkes-claude-unify-settings"
-create_symlink "$DOTFILES_DIR/claude/skills/sgoettschkes-claude-save-context" "$HOME/.claude/skills/sgoettschkes-claude-save-context"
 echo
 
 if ! command -v claude &> /dev/null; then
@@ -62,49 +50,31 @@ if ! command -v claude &> /dev/null; then
     exit 1
 fi
 
-register() {
-    local name=$1
-    shift
-    printf "  %s ... " "$name"
-    if claude mcp get "$name" &> /dev/null; then
-        printf "${GREEN}kept (already registered)${NC}\n"
-        return 0
-    fi
-    if claude mcp add "$name" -s user "$@" &> /dev/null; then
-        printf "${GREEN}registered${NC}\n"
-    else
-        printf "${RED}failed${NC}\n"
-        return 1
-    fi
-}
+echo "Installing plugins (globally disabled)..."
 
-register nirvana --transport http https://mcp.nirvanahq.com/mcp
-
-register chrome-devtools -- npx chrome-devtools-mcp@1.4.0
-
-echo ""
-echo "Installing plugins..."
-
-# install_plugin <plugin@marketplace> [github-repo]
-# github-repo: marketplace source, added first unless already configured.
-# Omit for built-in marketplaces (claude-plugins-official).
+# install_plugin <plugin@marketplace> [marketplace-source]
+# marketplace-source: GitHub repo or local path, added first unless the
+# marketplace is already configured. Omit for built-in marketplaces.
+# A fresh install gets enabled by Claude Code, so disable it right after:
+# projects opt in via enabledPlugins in their .claude/settings.json.
 install_plugin() {
     local plugin=$1
-    local repo=$2
+    local source=$2
     local marketplace=${plugin#*@}
     printf "  %s ... " "$plugin"
     if claude plugin list 2>/dev/null | grep -qF "$plugin"; then
         printf "${GREEN}kept (already installed)${NC}\n"
         return 0
     fi
-    if [ -n "$repo" ] && ! claude plugin marketplace list --json 2>/dev/null | grep -qF "\"name\": \"$marketplace\""; then
-        if ! claude plugin marketplace add "$repo" &> /dev/null; then
-            printf "${RED}failed (marketplace add $repo)${NC}\n"
+    if [ -n "$source" ] && ! claude plugin marketplace list --json 2>/dev/null | grep -qF "\"name\": \"$marketplace\""; then
+        if ! claude plugin marketplace add "$source" &> /dev/null; then
+            printf "${RED}failed (marketplace add $source)${NC}\n"
             return 1
         fi
     fi
-    if claude plugin install "$plugin" -s user &> /dev/null; then
-        printf "${GREEN}installed${NC}\n"
+    if claude plugin install "$plugin" -s user &> /dev/null \
+        && claude plugin disable "$plugin" -s user &> /dev/null; then
+        printf "${GREEN}installed, disabled${NC}\n"
     else
         printf "${RED}failed${NC}\n"
         return 1
@@ -113,9 +83,12 @@ install_plugin() {
 
 install_plugin claude-security@claude-plugins-official
 install_plugin elixir-phoenix@oliver-kriska oliver-kriska/claude-elixir-phoenix
+install_plugin sgoettschkes-dev@dotfiles "$DOTFILES_DIR/claude/plugins"
+install_plugin sgoettschkes-gtd@dotfiles "$DOTFILES_DIR/claude/plugins"
 
 echo ""
-echo -e "${GREEN}MCP + plugin setup complete.${NC}"
-echo -e "${YELLOW}Restart Claude Code for MCP servers + plugins to take effect.${NC}"
-echo -e "${YELLOW}To force a re-register (after editing config or rotating secrets):${NC}"
-echo -e "${YELLOW}  claude mcp remove <name> -s user && make claude${NC}"
+echo -e "${GREEN}Claude setup complete.${NC} Restart Claude Code to apply."
+echo
+echo "Plugins (and their MCP servers) are off by default. Per project (see README → Per-project setup):"
+echo "  enable plugins:  .claude/settings.json → \"enabledPlugins\": {\"<plugin@marketplace>\": true}"
+echo "  MCP servers come with own plugins; others: claude mcp add <name> -s local ..."

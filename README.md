@@ -80,24 +80,19 @@ Local ssh config (must not be in git) go in `~/.ssh/config.local`.
 
 ### Claude Code setup
 
-`make install` not touch Claude. Run `make claude` per machine. Symlink Claude config (`CLAUDE.md`, skills) into `~/.claude`, register MCP servers, then install plugins.
+`make install` not touch Claude. Run `make claude` per machine. Symlink `CLAUDE.md` into `~/.claude`, seed `settings.json`, then install plugins. Plugins and MCP servers off by default — each project opt in, see [Per-project setup](#per-project-setup).
 
 **`settings.json` copied, not symlinked.** Claude Code rewrite `~/.claude/settings.json` whenever config change in-app (`/config`, `/model`, theme, plugin toggles), and write atomic — temp file plus `rename()`. That replace symlink with regular file, so link break silent on first setting change, and two copies drift apart unnoticed. `CLAUDE.md` stay symlinked because Claude never write it.
 
 So `make claude` seed `~/.claude/settings.json` from `claude/settings.json` only when file not exist yet, never touch existing one. Tracked copy = bootstrap seed. Reconcile by hand after in-app settings change — `diff <(jq -S . ~/.claude/settings.json) <(jq -S . claude/settings.json)` show drift with key order normalised.
 
-Each MCP = one `register` call in `claude/setup.sh`. Configured now:
-
-* **Nirvana** — HTTP transport at `mcp.nirvanahq.com`
-* **Chrome DevTools** — `chrome-devtools-mcp@1.4.0` for browser automation (need Chrome installed separate)
-
-`make claude` skip MCPs already registered (so HTTP/OAuth servers like Nirvana not re-auth every run). Force re-register after config edit or token rotate: `claude mcp remove <name> -s user && make claude`. Verify with `/mcp` in Claude Code.
-
 ### Claude Code plugins
 
 Plugin config in **`claude/settings.json`** (tracked, copied to `~/.claude/settings.json` — see note above): `enabledPlugins` hold enable toggles, `extraKnownMarketplaces` register where each plugin fetched from.
 
-Neither key fetch plugin code. `make claude` do it: each `install_plugin` call in `claude/setup.sh` add plugin's marketplace (if repo given and not configured yet), then install plugin at user scope. Already installed = skipped. New plugin: add `enabledPlugins` entry (plus `extraKnownMarketplaces` entry unless built-in marketplace) and `install_plugin` call. Verify with `claude plugin list`.
+Neither key fetch plugin code. `make claude` do it: each `install_plugin` call in `claude/setup.sh` add plugin's marketplace (GitHub repo or local path, if not configured yet), install plugin at user scope, then disable it. Already installed = skipped, enable state untouched. New plugin: add `enabledPlugins` entry set `false` (plus `extraKnownMarketplaces` entry unless built-in marketplace) and `install_plugin` call. Verify with `claude plugin list`.
+
+All plugins `false` in user settings. Project `true` win over user `false`, so project enable only what it need.
 
 #### claude-security
 
@@ -106,6 +101,47 @@ Anthropic's security review plugin from built-in `claude-plugins-official` marke
 #### elixir-phoenix
 
 Elixir/Phoenix support, see [phxagents.dev](https://phxagents.dev/).
+
+#### sgoettschkes-dev, sgoettschkes-gtd (own skills)
+
+Own skills live in local marketplace `dotfiles` = **`claude/plugins/`** (`.claude-plugin/marketplace.json`), split in two plugins so repos enable only what they need:
+
+* **`sgoettschkes-dev`** — dev workflow, daily log, Claude config upkeep: `/sgoettschkes-dev:start-work`, `/sgoettschkes-dev:finish-work`, `/sgoettschkes-dev:log-task`, `/sgoettschkes-dev:log-post-eod`, `/sgoettschkes-dev:log-archive-month`, `/sgoettschkes-dev:claude-save-context`, `/sgoettschkes-dev:claude-unify-settings`
+* **`sgoettschkes-gtd`** — GTD: `/sgoettschkes-gtd:clear-inboxes`, `/sgoettschkes-gtd:create-project`, `/sgoettschkes-gtd:finish-project`, `/sgoettschkes-gtd:sync-projects`, `/sgoettschkes-gtd:weekly-review`
+
+Skill name drop prefix that repeat plugin's domain (`gtd-weekly-review` → `sgoettschkes-gtd:weekly-review`). Each plugin: manifest in `<plugin>/.claude-plugin/plugin.json`, skills in `<plugin>/skills/<skill>/SKILL.md`. Skills call each other by full name (`sgoettschkes-dev:log-task`). No calls across plugins, so each plugin enable alone.
+
+Plugins load straight from repo — skill edit live after Claude Code restart. New skill: add folder under `skills/`, nothing else to register. Skill need own files (templates, scripts): reference relative to skill's base directory, never absolute path.
+
+Want only some skills of plugin in repo? Project `permissions.deny` with `"Skill(sgoettschkes-dev:log-archive-month)"` block Claude from calling it, but skill stay listed in context. Hide fully = move to own plugin.
+
+### Per-project setup
+
+Nothing global except `CLAUDE.md`, settings and installed-but-disabled plugins. Per project, in repo root:
+
+1. **Plugins**: enable in `.claude/settings.json` (shared) or `.claude/settings.local.json` (just this machine):
+
+   ```json
+   {
+     "enabledPlugins": {
+       "elixir-phoenix@oliver-kriska": true,
+       "claude-security@claude-plugins-official": true,
+       "sgoettschkes-dev@dotfiles": true,
+       "sgoettschkes-gtd@dotfiles": true
+     }
+   }
+   ```
+
+2. **MCP servers**: own plugins bring theirs, on with plugin (config in `<plugin>/.mcp.json`):
+
+   * `sgoettschkes-gtd` → `nirvana` (OAuth, log in once via `/mcp`)
+   * `sgoettschkes-dev` → `chrome-devtools` (`chrome-devtools-mcp@1.4.0`, need Chrome installed)
+
+   Plugin servers named `plugin:<plugin>:<server>`, tools `mcp__plugin_<plugin>_<server>__<tool>` — permission rules in `claude/settings.json` use that form. Server with secret (e.g. Home Assistant webhook URL) not go in public plugin: add per project, `-s local` (stored in `~/.claude.json`) or gitignored `.mcp.json` plus `"enabledMcpjsonServers": [...]` in `.claude/settings.local.json`.
+
+3. **claude.ai connectors** not controllable this way: on everywhere, turn off per project in `/mcp`.
+
+Restart Claude Code after changes.
 
 ### Claude Code memory
 
@@ -127,7 +163,7 @@ This repo is public. Private memories (personal relationships, health, addresses
 
 ### Codex setup
 
-Run `make codex` per machine. Symlink `AGENTS.md` into `~/.codex`, then register MCP servers via `codex mcp add` (none configured yet — add `register` calls in `codex/setup.sh`). Like `make claude`, skip MCPs already registered. Verify with `codex mcp list`.
+Run `make codex` per machine. Symlink `AGENTS.md` into `~/.codex`, then register MCP servers via `codex mcp add` (none configured yet — add `register` calls in `codex/setup.sh`). Skip MCPs already registered. Verify with `codex mcp list`.
 
 Codex rewrite `config.toml` at runtime and not load plugins/MCP from shareable overlay, so no sync possible. Stay machine-local at `~/.codex/config.toml`, hand-edited per machine.
 
