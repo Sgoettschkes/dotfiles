@@ -42,7 +42,7 @@ make install
 2. Import Rectangle settings from `rectangle/` folder manually
 3. Set local SSH config in `~/.ssh/config.local` (not in Git)
 4. Pick Nerd Font in iTerm2 (Preferences → Profiles → Text)
-5. Set up Claude Code (symlinks + MCP servers): `make claude`
+5. Set up Claude Code (symlinks + MCP servers + plugins): `make claude`
 6. Set up Codex (symlinks + MCP servers): `make codex`
 7. Set up Mistral Vibe (symlinks): `make vibe`
 8. Set up Ollama (server + models): `make ollama`
@@ -52,7 +52,7 @@ make install
 - `make clean` - Remove all symlinks
 - `make asdf` - Setup asdf plugins + tools
 - `make asdf-clean` - Remove unused asdf installs
-- `make claude` - Set up Claude Code: symlinks + MCP servers
+- `make claude` - Set up Claude Code: symlinks + MCP servers + plugins
 - `make codex` - Set up Codex: symlinks + MCP servers
 - `make vibe` - Set up Mistral Vibe: symlinks
 - `make ollama` - Set up Ollama: LaunchAgent + pull models from `ollama/models.txt`
@@ -66,7 +66,7 @@ make install
   - `tool-versions` - Global tool versions (symlinked to `~/.tool-versions`)
 - `/claude/` - Global Claude Code config
   - `CLAUDE.md` - Global instructions (symlinked to `~/.claude/CLAUDE.md`)
-  - `setup.sh` - Symlink config + skills into `~/.claude`, register MCP servers (run via `make claude`)
+  - `setup.sh` - Symlink config + skills into `~/.claude`, register MCP servers, install plugins (run via `make claude`)
   - `skills/` - Custom skills symlinked into `~/.claude/skills/`, all namespaced `sgoettschkes-<domain>-<action>`: `sgoettschkes-claude-save-context`, `sgoettschkes-claude-unify-settings`, `sgoettschkes-dev-finish-work`, `sgoettschkes-dev-start-work`, `sgoettschkes-gtd-clear-inboxes`, `sgoettschkes-gtd-create-project`, `sgoettschkes-gtd-finish-project`, `sgoettschkes-gtd-sync-projects`, `sgoettschkes-gtd-weekly-review`, `sgoettschkes-log-archive-month`, `sgoettschkes-log-post-eod`, `sgoettschkes-log-task`
 - `/codex/` - Global Codex config
   - `AGENTS.md` - Global instructions (symlinked to `~/.codex/AGENTS.md`)

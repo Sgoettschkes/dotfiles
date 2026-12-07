@@ -31,7 +31,6 @@ mkdir -p "$HOME/.claude"
 # Claude state (history, sessions, projects) is owner-only sensitive
 chmod 700 "$HOME/.claude"
 create_symlink "$DOTFILES_DIR/claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
-create_symlink "$DOTFILES_DIR/claude/statusline.sh" "$HOME/.claude/statusline.sh"
 
 # Not a symlink: Claude Code rewrites settings.json on every in-app config
 # change (/config, /model, plugin toggles) using a temp file plus rename(),
@@ -84,13 +83,39 @@ register nirvana --transport http https://mcp.nirvanahq.com/mcp
 register chrome-devtools -- npx chrome-devtools-mcp@1.4.0
 
 echo ""
-echo -e "${GREEN}MCP setup complete.${NC}"
-echo -e "${YELLOW}Restart Claude Code for the MCP servers to take effect.${NC}"
+echo "Installing plugins..."
+
+# install_plugin <plugin@marketplace> [github-repo]
+# github-repo: marketplace source, added first unless already configured.
+# Omit for built-in marketplaces (claude-plugins-official).
+install_plugin() {
+    local plugin=$1
+    local repo=$2
+    local marketplace=${plugin#*@}
+    printf "  %s ... " "$plugin"
+    if claude plugin list 2>/dev/null | grep -qF "$plugin"; then
+        printf "${GREEN}kept (already installed)${NC}\n"
+        return 0
+    fi
+    if [ -n "$repo" ] && ! claude plugin marketplace list --json 2>/dev/null | grep -qF "\"name\": \"$marketplace\""; then
+        if ! claude plugin marketplace add "$repo" &> /dev/null; then
+            printf "${RED}failed (marketplace add $repo)${NC}\n"
+            return 1
+        fi
+    fi
+    if claude plugin install "$plugin" -s user &> /dev/null; then
+        printf "${GREEN}installed${NC}\n"
+    else
+        printf "${RED}failed${NC}\n"
+        return 1
+    fi
+}
+
+install_plugin claude-security@claude-plugins-official
+install_plugin elixir-phoenix@oliver-kriska oliver-kriska/claude-elixir-phoenix
+
+echo ""
+echo -e "${GREEN}MCP + plugin setup complete.${NC}"
+echo -e "${YELLOW}Restart Claude Code for MCP servers + plugins to take effect.${NC}"
 echo -e "${YELLOW}To force a re-register (after editing config or rotating secrets):${NC}"
 echo -e "${YELLOW}  claude mcp remove <name> -s user && make claude${NC}"
-echo
-echo "Install plugins by hand if not already installed (see README → Claude Code plugins):"
-echo "  claude plugin marketplace add oliver-kriska/claude-elixir-phoenix"
-echo "  claude plugin install elixir-phoenix@oliver-kriska"
-echo "  claude plugin marketplace add JuliusBrussee/caveman"
-echo "  claude plugin install caveman@caveman"

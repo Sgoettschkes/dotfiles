@@ -80,17 +80,11 @@ Local ssh config (must not be in git) go in `~/.ssh/config.local`.
 
 ### Claude Code setup
 
-`make install` not touch Claude. Run `make claude` per machine. Symlink Claude config (`CLAUDE.md`, `statusline.sh`, skills) into `~/.claude`, then register MCP servers.
+`make install` not touch Claude. Run `make claude` per machine. Symlink Claude config (`CLAUDE.md`, skills) into `~/.claude`, register MCP servers, then install plugins.
 
 **`settings.json` copied, not symlinked.** Claude Code rewrite `~/.claude/settings.json` whenever config change in-app (`/config`, `/model`, theme, plugin toggles), and write atomic — temp file plus `rename()`. That replace symlink with regular file, so link break silent on first setting change, and two copies drift apart unnoticed. `CLAUDE.md` stay symlinked because Claude never write it.
 
 So `make claude` seed `~/.claude/settings.json` from `claude/settings.json` only when file not exist yet, never touch existing one. Tracked copy = bootstrap seed. Reconcile by hand after in-app settings change — `diff <(jq -S . ~/.claude/settings.json) <(jq -S . claude/settings.json)` show drift with key order normalised.
-
-Statusline = one command slot, so `claude/statusline.sh` render everything: working directory, git branch, model (parsed from context JSON Claude pipe on stdin), then caveman mode badge appended by calling plugin's own badge script. That call hardcode plugin cache path, which change when plugin update. Badge disappear: fix path in `claude/statusline.sh`.
-
-Parsing need `jq`. Use macOS-bundled `/usr/bin/jq`, deliberately not asdf — asdf shim shadow it and break when no version resolve. Missing jq: both parses return empty, statusline collapse to badge alone with dir/branch/model gone. Statusline show badge only: check `which jq` resolve to `/usr/bin/jq` first.
-
-Plugin track active mode in one global `~/.claude/.caveman-active`, shared by all concurrent sessions — no session id ([upstream #184](https://github.com/JuliusBrussee/caveman/issues/184)). So new session overwrite mode of session already running, and one-shot modes (`/caveman-commit`) can delete flag on restore. Deliberately no fallback in wrapper: same flag drive per-turn rule injection, so missing flag mean caveman genuinely not enforced, not just unbadged. Blank badge = real signal, believe it. Re-arm with `/caveman <mode>`.
 
 Each MCP = one `register` call in `claude/setup.sh`. Configured now:
 
@@ -103,29 +97,15 @@ Each MCP = one `register` call in `claude/setup.sh`. Configured now:
 
 Plugin config in **`claude/settings.json`** (tracked, copied to `~/.claude/settings.json` — see note above): `enabledPlugins` hold enable toggles, `extraKnownMarketplaces` register where each plugin fetched from.
 
-Neither key fetch plugin code. Enable plugin whose files not installed = harmless no-op. Fresh machine: install files once for each plugin you want (commands below). Verify with `claude plugin list`.
+Neither key fetch plugin code. `make claude` do it: each `install_plugin` call in `claude/setup.sh` add plugin's marketplace (if repo given and not configured yet), then install plugin at user scope. Already installed = skipped. New plugin: add `enabledPlugins` entry (plus `extraKnownMarketplaces` entry unless built-in marketplace) and `install_plugin` call. Verify with `claude plugin list`.
 
-#### caveman
+#### claude-security
 
-Ultra-compressed agent output (~65% fewer output tokens), see [github.com/JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman). Auto-activate per session via plugin hooks. Toggle with `/caveman` or "normal mode".
-
-```bash
-claude plugin marketplace add JuliusBrussee/caveman
-claude plugin install caveman@caveman
-```
-
-Default compression level in **`caveman/config.json`** (tracked, symlinked by `install.sh` to `~/.config/caveman/config.json`), now `ultra`. Valid modes: `off`, `lite`, `full`, `ultra`, `wenyan-lite`, `wenyan`, `wenyan-full`, `wenyan-ultra`. Plugin resolve default in order: `CAVEMAN_DEFAULT_MODE`, then repo-local `.caveman/config.json` or `.caveman.json`, then this file, then `full` — so per-project file override it. `/caveman <mode>` still switch running session.
-
-Statusline badge show active mode, wired via `claude/statusline.sh`, see [Claude Code setup](#claude-code-setup).
+Anthropic's security review plugin from built-in `claude-plugins-official` marketplace (no `extraKnownMarketplaces` entry needed).
 
 #### elixir-phoenix
 
 Elixir/Phoenix support, see [phxagents.dev](https://phxagents.dev/).
-
-```bash
-claude plugin marketplace add oliver-kriska/claude-elixir-phoenix
-claude plugin install elixir-phoenix@oliver-kriska
-```
 
 ### Claude Code memory
 
