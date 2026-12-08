@@ -66,7 +66,8 @@ make install
   - `tool-versions` - Global tool versions (symlinked to `~/.tool-versions`)
 - `/claude/` - Global Claude Code config
   - `CLAUDE.md` - Global instructions (symlinked to `~/.claude/CLAUDE.md`)
-  - `setup.sh` - Symlink `CLAUDE.md`, seed `settings.json`, install plugins user-scope then disable them (run via `make claude`). No global MCP servers: own plugins bundle theirs in `<plugin>/.mcp.json`
+  - `CLAUDE.local.md.template` - Private memory rules for this repo, seeded to `/CLAUDE.local.md` only if missing
+  - `setup.sh` - Symlink `CLAUDE.md`, seed `settings.json` and `CLAUDE.local.md`, install plugins user-scope then disable them (run via `make claude`). No global MCP servers: own plugins bundle theirs in `<plugin>/.mcp.json`
   - `plugins/` - Local marketplace `dotfiles` with own skills as two plugins: `sgoettschkes-dev/` (dev workflow, daily log, Claude config upkeep; chrome-devtools MCP) and `sgoettschkes-gtd/` (GTD; nirvana MCP). Skills in `<plugin>/skills/`, invoked as `<plugin>:<skill>`, e.g. `sgoettschkes-dev:log-task`, `sgoettschkes-gtd:weekly-review`
 - `/codex/` - Global Codex config
   - `AGENTS.md` - Global instructions (symlinked to `~/.codex/AGENTS.md`)

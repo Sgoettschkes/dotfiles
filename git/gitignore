@@ -40,7 +40,6 @@ nbproject
 .project
 .vscode
 .devcontainer
-.claude/settings.local.json
 
 # OS generated files #
 ######################

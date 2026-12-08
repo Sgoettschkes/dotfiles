@@ -15,7 +15,7 @@ Sets up my macOS machines and keeps them in sync. Configs are symlinked from thi
    Existing files are moved to `*.backup`.
 
 2. Language runtimes: `make asdf` (first install the build prerequisites for [Erlang](https://github.com/asdf-vm/asdf-erlang#before-asdf-install) and [PHP](https://github.com/asdf-vm/asdf-php#before-asdf-install)).
-3. Claude Code: `make claude`, then set up [memory for this repo](#claude-code-memory).
+3. Claude Code: `make claude`.
 4. Codex: `make codex`, then trust ponytail's hooks via `/hooks` in Codex.
 5. Mistral Vibe: `make vibe`, then put the API key in `~/.vibe/.env`.
 6. Local LLMs (optional, several GB): `make ollama`.
@@ -63,24 +63,6 @@ Sets up my macOS machines and keeps them in sync. Configs are symlinked from thi
 - **Own skills** live in `claude/plugins/` (`sgoettschkes-dev`: dev workflow and daily log, `sgoettschkes-gtd`: GTD). Edits apply after a Claude Code restart.
 - **MCP servers** come with the plugins. Servers with secrets go into the project with `claude mcp add -s local`.
 - **claude.ai connectors** are on everywhere; deny them one by one by name (see `claude mcp list`).
-
-### Claude Code memory
-
-Memories for this repo live in `.claude/memories/` (public) and `.claude/memories/local/` (private, ignored). Per machine, create:
-
-`.claude/settings.local.json`:
-
-```json
-{ "autoMemoryDirectory": "~/.dotfiles/.claude/memories" }
-```
-
-`CLAUDE.local.md`:
-
-```markdown
-This repo is public. Private memories (personal relationships, health, addresses, account ids, private mail/calendar contents, anything machine-specific) go into `.claude/memories/local/`, indexed below instead of in `MEMORY.md`. Unsure? Ask.
-
-- [Title](.claude/memories/local/file.md) — hook
-```
 
 ## Ollama
 

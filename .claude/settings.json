@@ -1,145 +1,21 @@
 {
-  "deniedMcpServers": [
-    {
-      "serverName": "claude.ai AccessOwl Brain"
-    },
-    {
-      "serverName": "claude.ai AccessOwl Metabase"
-    },
-    {
-      "serverName": "claude.ai Amplitude"
-    },
-    {
-      "serverName": "claude.ai Apollo.io"
-    },
-    {
-      "serverName": "claude.ai Asana"
-    },
-    {
-      "serverName": "claude.ai Atlassian"
-    },
-    {
-      "serverName": "claude.ai Box"
-    },
-    {
-      "serverName": "claude.ai Brex"
-    },
-    {
-      "serverName": "claude.ai Calendly"
-    },
-    {
-      "serverName": "claude.ai Canva"
-    },
-    {
-      "serverName": "claude.ai ChatGPT Test"
-    },
-    {
-      "serverName": "claude.ai Claude Data"
-    },
-    {
-      "serverName": "claude.ai Claude Docs"
-    },
-    {
-      "serverName": "claude.ai Clay"
-    },
-    {
-      "serverName": "claude.ai Close"
-    },
-    {
-      "serverName": "claude.ai Deel"
-    },
-    {
-      "serverName": "claude.ai Fathom"
-    },
-    {
-      "serverName": "claude.ai Figma"
-    },
-    {
-      "serverName": "claude.ai Gamma"
-    },
-    {
-      "serverName": "claude.ai Gmail"
-    },
-    {
-      "serverName": "claude.ai Google Calendar"
-    },
-    {
-      "serverName": "claude.ai Google Docs"
-    },
-    {
-      "serverName": "claude.ai Google Drive"
-    },
-    {
-      "serverName": "claude.ai Google Sheets"
-    },
-    {
-      "serverName": "claude.ai Google Slides"
-    },
-    {
-      "serverName": "claude.ai Grain"
-    },
-    {
-      "serverName": "claude.ai Granola"
-    },
-    {
-      "serverName": "claude.ai Happenstance"
-    },
-    {
-      "serverName": "claude.ai HubSpot"
-    },
-    {
-      "serverName": "claude.ai Intercom"
-    },
-    {
-      "serverName": "claude.ai Linear"
-    },
-    {
-      "serverName": "claude.ai Lovable"
-    },
-    {
-      "serverName": "claude.ai Meetings"
-    },
-    {
-      "serverName": "claude.ai Mercury"
-    },
-    {
-      "serverName": "claude.ai Microsoft Learn"
-    },
-    {
-      "serverName": "claude.ai Mintlify"
-    },
-    {
-      "serverName": "claude.ai Notion"
-    },
-    {
-      "serverName": "claude.ai PostHog"
-    },
-    {
-      "serverName": "claude.ai Pylon"
-    },
-    {
-      "serverName": "claude.ai Qonto"
-    },
-    {
-      "serverName": "claude.ai Sentry"
-    },
-    {
-      "serverName": "claude.ai Slack"
-    },
-    {
-      "serverName": "claude.ai Wispr Flow"
-    },
-    {
-      "serverName": "claude.ai Zapier"
-    },
-    {
-      "serverName": "claude.ai Zapier (2)"
-    },
-    {
-      "serverName": "claude.ai lemlist"
-    },
-    {
-      "serverName": "claude.ai monday.com"
-    }
-  ]
+  "autoMemoryDirectory": "~/.dotfiles/.claude/memories",
+  "syncClaudeAiPlugins": false,
+  "disableClaudeAiConnectors": true,
+  "skillOverrides": {
+    "anthropic-skills:accessowl-role-mapper": "off",
+    "anthropic-skills:built-in-browser": "off",
+    "anthropic-skills:chrome-browser": "off",
+    "anthropic-skills:computer-use": "off",
+    "anthropic-skills:deep-research": "off",
+    "anthropic-skills:docs": "off",
+    "anthropic-skills:docx": "off",
+    "anthropic-skills:google-workspace": "off",
+    "anthropic-skills:import-memory": "off",
+    "anthropic-skills:morning": "off",
+    "anthropic-skills:pdf": "off",
+    "anthropic-skills:pptx": "off",
+    "anthropic-skills:skill-creator": "off",
+    "anthropic-skills:xlsx": "off"
+  }
 }

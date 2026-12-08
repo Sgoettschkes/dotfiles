@@ -7,7 +7,7 @@ Please read and follow AGENTS.md before doing any work.
 
 ## Agent memory
 
-Auto memory lives in `.claude/memories/` (git-tracked, public), set via `autoMemoryDirectory` in `.claude/settings.local.json`. Private memories go to the gitignored `.claude/memories/local/` — rules in the root `CLAUDE.local.md`. Setup: README, "Claude Code memory".
+Auto memory lives in `.claude/memories/` (git-tracked, public), set via `autoMemoryDirectory` in `.claude/settings.local.json`. Private memories go to the gitignored `.claude/memories/local/` — rules in the root `CLAUDE.local.md`. `make claude` seeds it from `claude/CLAUDE.local.md.template`.
 
 Rules for every memory, public or private:
 
