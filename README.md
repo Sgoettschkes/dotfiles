@@ -139,7 +139,13 @@ Nothing global except `CLAUDE.md`, settings and installed-but-disabled plugins. 
 
    Plugin servers named `plugin:<plugin>:<server>`, tools `mcp__plugin_<plugin>_<server>__<tool>` — permission rules in `claude/settings.json` use that form. Server with secret (e.g. Home Assistant webhook URL) not go in public plugin: add per project, `-s local` (stored in `~/.claude.json`) or gitignored `.mcp.json` plus `"enabledMcpjsonServers": [...]` in `.claude/settings.local.json`.
 
-3. **claude.ai connectors** not controllable this way: on everywhere, turn off per project in `/mcp`.
+3. **claude.ai connectors**: on in every project by default. Turn off per project in `.claude/settings.json` with `deniedMcpServers`, one entry per connector by display name — no wildcard (`"claude.ai *"` match nothing):
+
+   ```json
+   { "deniedMcpServers": [{ "serverName": "claude.ai Slack" }, { "serverName": "claude.ai Gmail" }] }
+   ```
+
+   Names from `claude mcp list` (lines starting `claude.ai`). New connector added on claude.ai = on again until added to list. `.dotfiles`, ai and hatedex deny all connectors present 2026-12-07.
 
 Restart Claude Code after changes.
 
