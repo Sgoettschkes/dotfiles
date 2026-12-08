@@ -98,8 +98,7 @@ remove_symlink "$HOME/.codex/AGENTS.md" "Codex AGENTS.md"
 # Mistral Vibe configuration
 echo "Cleaning Mistral Vibe configuration..."
 remove_symlink "$HOME/.vibe/AGENTS.md" "Vibe AGENTS.md"
-remove_symlink "$HOME/.vibe/config.toml" "Vibe config.toml"
-# config.toml is a machine-local file (not symlinked), so it is left in place.
+# config.toml is a copy (not symlinked), so it is left in place.
 echo
 
 echo -e "${GREEN}✨ Cleanup complete!${NC}"

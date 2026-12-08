@@ -39,11 +39,11 @@ claude: ## Set up Claude Code: symlink + plugins (globally disabled)
 	@echo "$(YELLOW)Setting up Claude Code...$(NC)"
 	@./claude/setup.sh
 
-codex: ## Set up Codex: symlinks + MCP servers
+codex: ## Set up Codex: symlinks + plugins
 	@echo "$(YELLOW)Setting up Codex...$(NC)"
 	@./codex/setup.sh
 
-vibe: ## Set up Mistral Vibe: symlinks
+vibe: ## Set up Mistral Vibe: symlink + config seed
 	@echo "$(YELLOW)Setting up Mistral Vibe...$(NC)"
 	@./vibe/setup.sh
 

@@ -1,0 +1,16 @@
+[plugins."superpowers@openai-curated"]
+enabled = true
+
+[plugins."ecc@ecc"]
+enabled = true
+
+[plugins."ponytail@ponytail"]
+enabled = true
+
+[marketplaces.ecc]
+source_type = "git"
+source = "https://github.com/affaan-m/ECC.git"
+
+[marketplaces.ponytail]
+source_type = "git"
+source = "https://github.com/DietrichGebert/ponytail.git"

@@ -1,10 +1,10 @@
 #!/bin/bash
 
-# Sets up Mistral Vibe: symlinks AGENTS.md and config.toml into ~/.vibe
+# Sets up Mistral Vibe: symlinks AGENTS.md, seeds config.toml into ~/.vibe
 #
-# config.toml can be symlinked: Vibe resolves the path before its atomic
-# write, so in-app setting changes land in the repo file (check git diff).
-# Keep secrets out of it; the API key belongs in ~/.vibe/.env (not tracked).
+# config.toml is copied once, not symlinked, so in-app setting changes stay
+# machine-local; sync the two copies by hand. Keep secrets out of the repo
+# copy; the API key belongs in ~/.vibe/.env (not tracked).
 
 set -e
 
@@ -32,7 +32,17 @@ create_symlink() {
 echo "Setting up Mistral Vibe configuration..."
 mkdir -p "$HOME/.vibe"
 create_symlink "$DOTFILES_DIR/vibe/AGENTS.md" "$HOME/.vibe/AGENTS.md"
-create_symlink "$DOTFILES_DIR/vibe/config.toml" "$HOME/.vibe/config.toml"
+
+# Replace a symlink left by earlier setups with a real copy
+if [ -L "$HOME/.vibe/config.toml" ]; then
+    rm "$HOME/.vibe/config.toml"
+fi
+if [ ! -e "$HOME/.vibe/config.toml" ]; then
+    cp "$DOTFILES_DIR/vibe/config.toml" "$HOME/.vibe/config.toml"
+    echo -e "${GREEN}✓ Seeded $HOME/.vibe/config.toml${NC}"
+else
+    echo -e "${YELLOW}• $HOME/.vibe/config.toml exists — left untouched${NC}"
+fi
 echo
 
 echo -e "${GREEN}Mistral Vibe setup complete.${NC}"

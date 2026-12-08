@@ -8,7 +8,7 @@ Manage dev environment config via symlinks. Consistency across many macOS system
 
 ## Software Managed
 
-See `README.md` for full software inventory; `install.sh` is canonical list. Items below shape how work happen in this repo:
+`install.sh` is canonical software list. Items below shape how work happen in this repo:
 
 - **1Password CLI (`op`)**: auth through 1Password app (Touch ID), see README. No make target use it.
 - **asdf**: Version manager for languages + tools (Node.js, Python, Ruby, etc.)
@@ -43,8 +43,8 @@ make install
 3. Set local SSH config in `~/.ssh/config.local` (not in Git)
 4. Pick Nerd Font in iTerm2 (Preferences → Profiles → Text)
 5. Set up Claude Code (symlink + plugins, globally disabled): `make claude`
-6. Set up Codex (symlinks + MCP servers): `make codex`
-7. Set up Mistral Vibe (symlinks): `make vibe`
+6. Set up Codex (symlinks + plugins): `make codex`
+7. Set up Mistral Vibe (symlink + config seed): `make vibe`
 8. Set up Ollama (server + models): `make ollama`
 
 ### Maintenance Commands
@@ -52,9 +52,9 @@ make install
 - `make clean` - Remove all symlinks
 - `make asdf` - Setup asdf plugins + tools
 - `make asdf-clean` - Remove unused asdf installs
-- `make claude` - Set up Claude Code: symlink + plugins (globally disabled; projects opt in, see README → Per-project setup)
-- `make codex` - Set up Codex: symlinks + MCP servers
-- `make vibe` - Set up Mistral Vibe: symlinks
+- `make claude` - Set up Claude Code: symlink + plugins (globally disabled; projects opt in, see README → Claude Code per project)
+- `make codex` - Set up Codex: symlinks + plugins
+- `make vibe` - Set up Mistral Vibe: symlink + config seed
 - `make ollama` - Set up Ollama: LaunchAgent + pull models from `ollama/models.txt`
 - `make help` - Show all commands
 
@@ -70,14 +70,15 @@ make install
   - `plugins/` - Local marketplace `dotfiles` with own skills as two plugins: `sgoettschkes-dev/` (dev workflow, daily log, Claude config upkeep; chrome-devtools MCP) and `sgoettschkes-gtd/` (GTD; nirvana MCP). Skills in `<plugin>/skills/`, invoked as `<plugin>:<skill>`, e.g. `sgoettschkes-dev:log-task`, `sgoettschkes-gtd:weekly-review`
 - `/codex/` - Global Codex config
   - `AGENTS.md` - Global instructions (symlinked to `~/.codex/AGENTS.md`)
-  - `setup.sh` - Symlink `AGENTS.md` into `~/.codex`, register MCP servers (run via `make codex`). `config.toml` machine-local (not tracked); Codex rewrite it at runtime.
+  - `config.toml` - Plugins + marketplaces. Seed copied to `~/.codex/config.toml` only if missing, not symlinked (Codex rewrite it at runtime); sync by hand. No machine state (project trust, TUI, hook hashes)
+  - `setup.sh` - Symlink `AGENTS.md`, seed `config.toml` into `~/.codex`, install plugins (run via `make codex`)
 - `/git/` - Git configs for different contexts
   - Includes org-specific gitconfig files
 - `/neovim/` - Neovim config in Lua
 - `/vibe/` - Global Mistral Vibe config
   - `AGENTS.md` - Global instructions (symlinked to `~/.vibe/AGENTS.md`), separate from Codex one
-  - `config.toml` - Settings + `[[mcp_servers]]` (symlinked to `~/.vibe/config.toml`). Vibe write through symlink, so in-app changes show in `git diff`. No secrets; API key in untracked `~/.vibe/.env`
-  - `setup.sh` - Symlink both into `~/.vibe` (run via `make vibe`)
+  - `config.toml` - Settings + `[[mcp_servers]]`. Seed copied to `~/.vibe/config.toml` only if missing, not symlinked; sync by hand. No secrets; API key in untracked `~/.vibe/.env`
+  - `setup.sh` - Symlink `AGENTS.md`, seed `config.toml` into `~/.vibe` (run via `make vibe`)
 - `/ollama/` - Local LLMs
   - `setup.sh` - Install formula, load LaunchAgent, pull models (run via `make ollama`)
   - `com.sgoettschkes.ollama.plist` - LaunchAgent template with server env (context length, KV cache, keep-alive). Rendered into `~/Library/LaunchAgents/`, not symlinked

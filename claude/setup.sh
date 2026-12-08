@@ -89,6 +89,6 @@ install_plugin sgoettschkes-gtd@dotfiles "$DOTFILES_DIR/claude/plugins"
 echo ""
 echo -e "${GREEN}Claude setup complete.${NC} Restart Claude Code to apply."
 echo
-echo "Plugins (and their MCP servers) are off by default. Per project (see README → Per-project setup):"
+echo "Plugins (and their MCP servers) are off by default. Per project (see README → Claude Code per project):"
 echo "  enable plugins:  .claude/settings.json → \"enabledPlugins\": {\"<plugin@marketplace>\": true}"
 echo "  MCP servers come with own plugins; others: claude mcp add <name> -s local ..."

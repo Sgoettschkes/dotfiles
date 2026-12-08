@@ -1,10 +1,10 @@
 #!/bin/bash
 
-# Sets up Codex: symlinks AGENTS.md into ~/.codex
+# Sets up Codex: symlinks AGENTS.md, seeds config.toml into ~/.codex, installs plugins
 #
-# config.toml is intentionally NOT symlinked: Codex rewrites it at runtime
-# (project trust, marketplace revisions, UI state), so it is kept machine-local
-# and edited in place per machine.
+# config.toml is copied once, not symlinked: Codex rewrites it at runtime
+# (project trust, marketplace revisions, UI state). Sync the two copies by hand
+# and keep machine-specific state out of the repo copy.
 
 set -e
 
@@ -41,13 +41,27 @@ for f in logs_2.sqlite logs_2.sqlite-shm logs_2.sqlite-wal \
     [ -e "$HOME/.codex/$f" ] && chmod 600 "$HOME/.codex/$f"
 done
 create_symlink "$DOTFILES_DIR/codex/AGENTS.md" "$HOME/.codex/AGENTS.md"
+if [ ! -e "$HOME/.codex/config.toml" ]; then
+    cp "$DOTFILES_DIR/codex/config.toml" "$HOME/.codex/config.toml"
+    echo -e "${GREEN}✓ Seeded $HOME/.codex/config.toml${NC}"
+else
+    echo -e "${YELLOW}• $HOME/.codex/config.toml exists — left untouched${NC}"
+fi
+echo
+
+if ! command -v codex &> /dev/null; then
+    echo "Error: codex is not installed. Run 'make install' first."
+    exit 1
+fi
+
+echo "Installing plugins..."
+codex plugin add superpowers@openai-curated
+codex plugin marketplace add affaan-m/ECC
+codex plugin add ecc@ecc
+codex plugin marketplace add DietrichGebert/ponytail
+codex plugin add ponytail@ponytail
 echo
 
 echo -e "${GREEN}Codex setup complete.${NC}"
 echo
-echo "Install plugins by hand if not already installed (see README → Codex plugins):"
-echo "  codex plugin add superpowers@openai-curated"
-echo "  codex plugin marketplace add affaan-m/ECC"
-echo "  codex plugin add ecc@ecc"
-echo "  codex plugin marketplace add DietrichGebert/ponytail"
-echo "  codex plugin add ponytail@ponytail"
+echo "Trust ponytail's hooks: run /hooks in Codex, review and trust them, then start a new thread."
