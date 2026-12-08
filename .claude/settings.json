@@ -1,5 +1,5 @@
 {
-  "autoMemoryDirectory": "~/.dotfiles/.claude/memories",
+  "autoMemoryDirectory": "~/.dotfiles/.agents/memories",
   "syncClaudeAiPlugins": false,
   "disableClaudeAiConnectors": true,
   "skillOverrides": {

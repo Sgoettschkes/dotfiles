@@ -4,6 +4,6 @@
 # Aikido (work machine only) backs up the zsh files it modifies
 *.aikido-backup
 
-# Claude local files
-CLAUDE.local.md
-.claude/memories/local/
+# Agent local files
+.agents/memories/MEMORY.local.md
+.agents/memories/local/

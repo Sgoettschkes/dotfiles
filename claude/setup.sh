@@ -1,7 +1,6 @@
 #!/bin/bash
 
-# Sets up Claude Code: symlinks CLAUDE.md, seeds settings.json and this repo's
-# CLAUDE.local.md, installs plugins.
+# Sets up Claude Code: symlinks CLAUDE.md, seeds settings.json, installs plugins.
 # Plugins are installed globally but disabled; projects enable what they need.
 
 set -e
@@ -43,15 +42,6 @@ if [ ! -e "$HOME/.claude/settings.json" ]; then
     echo -e "${GREEN}✓ Seeded $HOME/.claude/settings.json${NC}"
 else
     echo -e "${YELLOW}• $HOME/.claude/settings.json exists — left untouched${NC}"
-fi
-
-# Private memory rules for this repo; the file also indexes the private
-# memories in .claude/memories/local/, so never overwrite it.
-if [ ! -e "$DOTFILES_DIR/CLAUDE.local.md" ]; then
-    cp "$DOTFILES_DIR/claude/CLAUDE.local.md.template" "$DOTFILES_DIR/CLAUDE.local.md"
-    echo -e "${GREEN}✓ Seeded $DOTFILES_DIR/CLAUDE.local.md${NC}"
-else
-    echo -e "${YELLOW}• $DOTFILES_DIR/CLAUDE.local.md exists — left untouched${NC}"
 fi
 echo
 
