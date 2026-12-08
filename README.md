@@ -55,14 +55,14 @@ Sets up my macOS machines and keeps them in sync. Configs are symlinked from thi
     "sgoettschkes-dev@dotfiles": true,
     "sgoettschkes-gtd@dotfiles": true
   },
-  "deniedMcpServers": [{ "serverName": "claude.ai Gmail" }]
+  "disableClaudeAiConnectors": true
 }
 ```
 
 - **Third-party plugins**: Anthropic's `claude-security` and [elixir-phoenix](https://phxagents.dev/).
 - **Own skills** live in `claude/plugins/` (`sgoettschkes-dev`: dev workflow and daily log, `sgoettschkes-gtd`: GTD). Edits apply after a Claude Code restart.
 - **MCP servers** come with the plugins. Servers with secrets go into the project with `claude mcp add -s local`.
-- **claude.ai connectors** are on everywhere; deny them one by one by name (see `claude mcp list`).
+- **claude.ai connectors** are on by default. Turn them all off with `disableClaudeAiConnectors` (as this repo does), or deny single ones by name in `deniedMcpServers` (names via `claude mcp list`).
 
 ## Ollama
 
