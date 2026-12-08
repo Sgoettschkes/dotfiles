@@ -1,0 +1,87 @@
+#!/usr/bin/env bash
+# Write a default .claude/settings.json into a project that disables all
+# plugins, skills and claude.ai connectors. The names are read from the
+# current Claude Code setup, so rerun it to pick up new ones. An existing
+# file keeps its other keys.
+set -euo pipefail
+
+usage() {
+  echo "Usage: claude-settings-init [--force] [project-dir]"
+  echo "Writes <project-dir>/.claude/settings.json (project-dir defaults to the current dir)."
+  echo "If settings.json exists, only disableClaudeAiConnectors, enabledPlugins and"
+  echo "skillOverrides are replaced; all other keys stay as they are."
+  echo "Fails if <project-dir>/.claude does not exist; --force creates it."
+}
+
+FORCE=0
+PROJECT_DIR="."
+for arg in "$@"; do
+  case "$arg" in
+    --force) FORCE=1 ;;
+    -h|--help) usage; exit 0 ;;
+    -*) usage >&2; exit 1 ;;
+    *) PROJECT_DIR="$arg" ;;
+  esac
+done
+
+CLAUDE_DIR="$PROJECT_DIR/.claude"
+SETTINGS="$CLAUDE_DIR/settings.json"
+
+if [ "$FORCE" -eq 0 ] && [ ! -d "$CLAUDE_DIR" ]; then
+  echo "Directory does not exist: $CLAUDE_DIR (use --force to create it)" >&2
+  exit 1
+fi
+
+for cmd in claude jq; do
+  command -v "$cmd" >/dev/null || { echo "$cmd not found" >&2; exit 1; }
+done
+
+mkdir -p "$CLAUDE_DIR"
+PROJECT_PHYSICAL="$(cd "$PROJECT_DIR" && pwd -P)"
+
+# Installed plugins, except built-in ones (harness features such as AGENTS.md
+# loading) and managed ones (cannot be disabled).
+PLUGINS="$(claude plugin list --json \
+  | jq '[.[] | select(.scope != "managed" and (.id | endswith("@builtin") | not)) | .id] | unique')"
+
+# Skills: user and project skills by name, claude.ai-synced skills as
+# anthropic-skills:<name>. Plugin skills go with their plugin. Bundled skills
+# cannot be listed, so they stay on.
+skill_names() {
+  local dir="$1" prefix="$2" skill
+  [ -d "$dir" ] || return 0
+  for skill in "$dir"/*/SKILL.md; do
+    [ -e "$skill" ] || continue
+    echo "$prefix$(basename "$(dirname "$skill")")"
+  done
+}
+SKILLS="$(
+  {
+    skill_names "$HOME/.claude/skills" ""
+    skill_names "$PROJECT_PHYSICAL/.claude/skills" ""
+    for bucket in "$HOME/.claude/skills/synced"/*/; do
+      skill_names "$bucket" "anthropic-skills:"
+    done
+  } | jq -R . | jq -s 'unique'
+)"
+
+EXISTING='{}'
+if [ -e "$SETTINGS" ]; then
+  EXISTING="$(jq . "$SETTINGS")"
+fi
+
+# Write to a temp file first so a failure never leaves a half-written file.
+TMP="$(mktemp "$SETTINGS.XXXXXX")"
+trap 'rm -f "$TMP"' EXIT
+jq -n \
+  --argjson existing "$EXISTING" \
+  --argjson plugins "$PLUGINS" \
+  --argjson skills "$SKILLS" '
+  $existing + {
+    disableClaudeAiConnectors: true,
+    enabledPlugins: ($plugins | map({key: ., value: false}) | from_entries),
+    skillOverrides: ($skills | map({key: ., value: "off"}) | from_entries)
+  }' > "$TMP"
+mv "$TMP" "$SETTINGS"
+
+echo "Wrote $SETTINGS"
