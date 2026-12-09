@@ -22,6 +22,8 @@ Mirror locations live in the Spaces note, section `## Projects`:
 
 **Read this first** — never hardcode. As of writing: Gmail privat (full list), Gmail AgileAddicts (AA only), Gmail AccessOwl (AO only), Obsidian (full list), Google Drive privat (full list). Nirvana is the master and isn't in that list.
 
+AoRs follow the same scope: Gmail privat, Obsidian and Drive carry every AoR; Gmail AgileAddicts and AccessOwl only `AA -`/`AO -` areas, never `SG -`; Nirvana none. A missing `SG -` AoR label in a work mailbox isn't drift.
+
 ## Locations
 
 | Location | How to reach it | Reachable? |
