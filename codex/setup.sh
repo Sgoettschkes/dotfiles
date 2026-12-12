@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Sets up Codex: symlinks AGENTS.md, seeds config.toml into ~/.codex, installs plugins
+# Sets up Codex: symlinks ai/AGENTS.md, seeds config.toml into ~/.codex, installs plugins
 #
 # config.toml is copied once, not symlinked: Codex rewrites it at runtime
 # (project trust, marketplace revisions, UI state). Sync the two copies by hand
@@ -40,7 +40,7 @@ for f in logs_2.sqlite logs_2.sqlite-shm logs_2.sqlite-wal \
          goals_1.sqlite; do
     [ -e "$HOME/.codex/$f" ] && chmod 600 "$HOME/.codex/$f"
 done
-create_symlink "$DOTFILES_DIR/codex/AGENTS.md" "$HOME/.codex/AGENTS.md"
+create_symlink "$DOTFILES_DIR/ai/AGENTS.md" "$HOME/.codex/AGENTS.md"
 if [ ! -e "$HOME/.codex/config.toml" ]; then
     cp "$DOTFILES_DIR/codex/config.toml" "$HOME/.codex/config.toml"
     echo -e "${GREEN}✓ Seeded $HOME/.codex/config.toml${NC}"

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Sets up Claude Code: symlinks CLAUDE.md, seeds settings.json, installs plugins.
+# Sets up Claude Code: symlinks ai/AGENTS.md as CLAUDE.md, seeds settings.json, installs plugins.
 # Plugins are installed globally but disabled; projects enable what they need.
 
 set -e
@@ -31,7 +31,7 @@ echo "Setting up Claude configuration..."
 mkdir -p "$HOME/.claude"
 # Claude state (history, sessions, projects) is owner-only sensitive
 chmod 700 "$HOME/.claude"
-create_symlink "$DOTFILES_DIR/claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+create_symlink "$DOTFILES_DIR/ai/AGENTS.md" "$HOME/.claude/CLAUDE.md"
 
 # Not a symlink: Claude Code rewrites settings.json on every in-app config
 # change (/config, /model, plugin toggles) using a temp file plus rename(),

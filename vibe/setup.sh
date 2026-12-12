@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Sets up Mistral Vibe: symlinks AGENTS.md, seeds config.toml into ~/.vibe
+# Sets up Mistral Vibe: symlinks ai/AGENTS.md, seeds config.toml into ~/.vibe
 #
 # config.toml is copied once, not symlinked, so in-app setting changes stay
 # machine-local; sync the two copies by hand. Keep secrets out of the repo
@@ -31,7 +31,7 @@ create_symlink() {
 
 echo "Setting up Mistral Vibe configuration..."
 mkdir -p "$HOME/.vibe"
-create_symlink "$DOTFILES_DIR/vibe/AGENTS.md" "$HOME/.vibe/AGENTS.md"
+create_symlink "$DOTFILES_DIR/ai/AGENTS.md" "$HOME/.vibe/AGENTS.md"
 
 # Replace a symlink left by earlier setups with a real copy
 if [ -L "$HOME/.vibe/config.toml" ]; then

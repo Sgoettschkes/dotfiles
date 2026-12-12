@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Sets up Gemini (Google's Antigravity CLI, `agy`): symlinks AGENTS.md as global rules, seeds settings.json
+# Sets up Gemini (Google's Antigravity CLI, `agy`): symlinks ai/AGENTS.md as global rules, seeds settings.json
 #
 # settings.json is copied once, not symlinked: the CLI rewrites it on every
 # start and on /config, /model and permission changes, replacing the file
@@ -33,7 +33,7 @@ create_symlink() {
 echo "Setting up Gemini configuration..."
 mkdir -p "$HOME/.gemini/antigravity-cli"
 # ~/.gemini/AGENTS.md is a global rules file, always active in every workspace
-create_symlink "$DOTFILES_DIR/gemini/AGENTS.md" "$HOME/.gemini/AGENTS.md"
+create_symlink "$DOTFILES_DIR/ai/AGENTS.md" "$HOME/.gemini/AGENTS.md"
 
 SETTINGS="$HOME/.gemini/antigravity-cli/settings.json"
 if [ ! -e "$SETTINGS" ]; then
