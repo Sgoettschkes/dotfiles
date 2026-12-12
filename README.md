@@ -16,7 +16,7 @@ Sets up my macOS machines and keeps them in sync. Configs are symlinked from thi
 
 2. Language runtimes: `make asdf` (first install the build prerequisites for [Erlang](https://github.com/asdf-vm/asdf-erlang#before-asdf-install) and [PHP](https://github.com/asdf-vm/asdf-php#before-asdf-install)).
 3. Claude Code: `make claude`.
-4. Codex: `make codex`, then trust ponytail's hooks via `/hooks` in Codex.
+4. Codex: `make codex`.
 5. Mistral Vibe: `make vibe`, then put the API key in `~/.vibe/.env`.
 6. Gemini: `make gemini`, then sign in with `agy login`.
 7. Local LLMs (optional, several GB): `make ollama`.
@@ -31,7 +31,7 @@ Sets up my macOS machines and keeps them in sync. Configs are symlinked from thi
 
 - **Pull**: `git pull`. Symlinked configs apply immediately.
 - **New software or `bin/` script**: rerun `make install`.
-- **Changed plugins or models**: rerun `make claude`, `make codex` or `make ollama`.
+- **Changed plugins or models**: rerun `make claude` or `make ollama`.
 - **Claude `settings.json`** is copied, not symlinked (Claude replaces symlinks on write). Compare and merge by hand:
 
   ```bash

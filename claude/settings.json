@@ -21,7 +21,9 @@
     }
   },
   "alwaysThinkingEnabled": true,
+  "skipWorkflowUsageWarning": true,
   "theme": "dark",
+  "tui": "fullscreen",
   "autoCompactEnabled": true,
   "model": "claude-opus-5-5",
   "modelSettings": {

@@ -1,1 +1,2 @@
-theme = "auto"
+theme = "dark"
+active_model = "zai-glm-5-3-flash-vibe-free"

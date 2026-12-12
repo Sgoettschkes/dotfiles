@@ -39,7 +39,7 @@ claude: ## Set up Claude Code: symlink + plugins (globally disabled)
 	@echo "$(YELLOW)Setting up Claude Code...$(NC)"
 	@./claude/setup.sh
 
-codex: ## Set up Codex: symlinks + plugins
+codex: ## Set up Codex: symlink + config seed
 	@echo "$(YELLOW)Setting up Codex...$(NC)"
 	@./codex/setup.sh
 

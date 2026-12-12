@@ -1,9 +1,9 @@
 #!/bin/bash
 
-# Sets up Codex: symlinks ai/AGENTS.md, seeds config.toml into ~/.codex, installs plugins
+# Sets up Codex: symlinks ai/AGENTS.md, seeds config.toml into ~/.codex
 #
 # config.toml is copied once, not symlinked: Codex rewrites it at runtime
-# (project trust, marketplace revisions, UI state). Sync the two copies by hand
+# (project trust, UI state). Sync the two copies by hand
 # and keep machine-specific state out of the repo copy.
 
 set -e
@@ -49,19 +49,4 @@ else
 fi
 echo
 
-if ! command -v codex &> /dev/null; then
-    echo "Error: codex is not installed. Run 'make install' first."
-    exit 1
-fi
-
-echo "Installing plugins..."
-codex plugin add superpowers@openai-curated
-codex plugin marketplace add affaan-m/ECC
-codex plugin add ecc@ecc
-codex plugin marketplace add DietrichGebert/ponytail
-codex plugin add ponytail@ponytail
-echo
-
 echo -e "${GREEN}Codex setup complete.${NC}"
-echo
-echo "Trust ponytail's hooks: run /hooks in Codex, review and trust them, then start a new thread."
