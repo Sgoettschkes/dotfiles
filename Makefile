@@ -1,7 +1,7 @@
 # Makefile for dotfiles management
 # Run 'make help' for usage information
 
-.PHONY: help install clean asdf asdf-clean claude codex vibe ollama
+.PHONY: help install clean asdf asdf-clean claude codex vibe gemini ollama
 
 # Default target
 .DEFAULT_GOAL := help
@@ -46,6 +46,10 @@ codex: ## Set up Codex: symlinks + plugins
 vibe: ## Set up Mistral Vibe: symlink + config seed
 	@echo "$(YELLOW)Setting up Mistral Vibe...$(NC)"
 	@./vibe/setup.sh
+
+gemini: ## Set up Gemini: symlink + settings seed
+	@echo "$(YELLOW)Setting up Gemini...$(NC)"
+	@./gemini/setup.sh
 
 ollama: ## Set up Ollama: LaunchAgent + models
 	@echo "$(YELLOW)Setting up Ollama...$(NC)"

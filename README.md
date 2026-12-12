@@ -18,8 +18,9 @@ Sets up my macOS machines and keeps them in sync. Configs are symlinked from thi
 3. Claude Code: `make claude`.
 4. Codex: `make codex`, then trust ponytail's hooks via `/hooks` in Codex.
 5. Mistral Vibe: `make vibe`, then put the API key in `~/.vibe/.env`.
-6. Local LLMs (optional, several GB): `make ollama`.
-7. By hand:
+6. Gemini: `make gemini`, then sign in with `agy login`.
+7. Local LLMs (optional, several GB): `make ollama`.
+8. By hand:
    - Machine-specific SSH hosts in `~/.ssh/config.local`.
    - 1Password: Settings → Developer → "Integrate with 1Password CLI", and Touch ID under Security. Don't add accounts to `op` with the master password.
    - iTerm2: pick a Nerd Font (Profiles → Text).
@@ -39,6 +40,7 @@ Sets up my macOS machines and keeps them in sync. Configs are symlinked from thi
 
 - **Codex `config.toml`** is copied too. Compare with `diff ~/.codex/config.toml codex/config.toml`.
 - **Vibe `config.toml`** is copied too. Compare with `diff ~/.vibe/config.toml vibe/config.toml`.
+- **Gemini `settings.json`** is copied too (the CLI rewrites it on every start). Compare with `diff <(jq -S . ~/.gemini/antigravity-cli/settings.json) <(jq -S . gemini/settings.json)`.
 - **Cleanup**: `make asdf-clean` drops unused runtime versions, `make clean` removes all symlinks.
 
 `make help` lists all targets.

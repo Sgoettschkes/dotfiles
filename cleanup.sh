@@ -101,6 +101,12 @@ remove_symlink "$HOME/.vibe/AGENTS.md" "Vibe AGENTS.md"
 # config.toml is a copy (not symlinked), so it is left in place.
 echo
 
+# Gemini configuration
+echo "Cleaning Gemini configuration..."
+remove_symlink "$HOME/.gemini/AGENTS.md" "Gemini AGENTS.md"
+# settings.json is a copy (not symlinked), so it is left in place.
+echo
+
 echo -e "${GREEN}✨ Cleanup complete!${NC}"
 echo
 echo "Your dotfiles repository at ~/.dotfiles is still intact."

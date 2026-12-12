@@ -81,6 +81,7 @@ done
 if [[ "$OSTYPE" == "darwin"* ]]; then
     BREW_CASKS=(
         1password-cli
+        antigravity-cli
         claude-code
         codex
         docker-desktop
@@ -173,6 +174,7 @@ echo "3. Configure local SSH overrides in: ~/.ssh/config.local (not tracked in G
 echo "4. Set up Claude Code (symlinks + MCP servers): make claude"
 echo "5. Set up Codex (symlinks + plugins): make codex"
 echo "6. Set up Mistral Vibe (symlink + config seed): make vibe"
-echo "7. Set up Ollama (server + models, several GB): make ollama"
+echo "7. Set up Gemini (symlink + settings seed): make gemini"
+echo "8. Set up Ollama (server + models, several GB): make ollama"
 echo
 echo -e "${YELLOW}Note: If any existing files were backed up, they have .backup extension${NC}"
