@@ -92,6 +92,7 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
         iterm2
         ngrok/ngrok/ngrok
         obsidian
+        paseo
         rectangle
         spotify
         tablepro
