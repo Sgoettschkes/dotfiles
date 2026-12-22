@@ -19,8 +19,9 @@ Sets up my macOS machines and keeps them in sync. Configs are symlinked from thi
 4. Codex: `make codex`.
 5. Mistral Vibe: `make vibe`, then put the API key in `~/.vibe/.env`.
 6. Gemini: `make gemini`, then sign in with `agy login`.
-7. Local LLMs (optional, several GB): `make ollama`.
-8. By hand:
+7. Paseo: enable plugins in Settings → Plugins, then `make paseo`.
+8. Local LLMs (optional, several GB): `make ollama`.
+9. By hand:
    - Machine-specific SSH hosts in `~/.ssh/config.local`.
    - 1Password: Settings → Developer → "Integrate with 1Password CLI", and Touch ID under Security. Don't add accounts to `op` with the master password.
    - iTerm2: pick a Nerd Font (Profiles → Text).
@@ -31,7 +32,7 @@ Sets up my macOS machines and keeps them in sync. Configs are symlinked from thi
 
 - **Pull**: `git pull`. Symlinked configs apply immediately.
 - **New software or `bin/` script**: rerun `make install`.
-- **Changed plugins or models**: rerun `make claude` or `make ollama`.
+- **Changed plugins or models**: rerun `make claude`, `make paseo` or `make ollama`.
 - **Claude `settings.json`** is copied, not symlinked (Claude replaces symlinks on write). Compare and merge by hand:
 
   ```bash
