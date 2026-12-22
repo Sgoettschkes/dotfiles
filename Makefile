@@ -51,7 +51,7 @@ gemini: ## Set up Gemini: symlink + settings seed
 	@echo "$(YELLOW)Setting up Gemini...$(NC)"
 	@./gemini/setup.sh
 
-paseo: ## Set up Paseo: plugins
+paseo: ## Set up Paseo: settings + plugins
 	@echo "$(YELLOW)Setting up Paseo...$(NC)"
 	@./paseo/setup.sh
 

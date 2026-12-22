@@ -1,0 +1,43 @@
+{
+  "daemon.terminalProfiles": [
+    {
+      "id": "claude",
+      "name": "Claude Code",
+      "command": "claude",
+      "args": [
+        "{{{prompt}}}"
+      ],
+      "icon": "claude"
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "command": "codex",
+      "args": [
+        "{{{prompt}}}"
+      ],
+      "icon": "codex"
+    }
+  ],
+  "daemon.agentProfiles": [
+    {
+      "id": "default",
+      "name": "Default",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "modeId": "auto",
+      "thinkingOptionId": "high"
+    }
+  ],
+  "daemon.relay.enabled": false,
+  "daemon.cors.allowedOrigins": [
+    "https://app.paseo.sh"
+  ],
+  "app.baseUrl": "https://app.paseo.sh",
+  "agents.providers": {
+    "antigravity": {
+      "enabled": true
+    }
+  },
+  "pluginsEnabled": true
+}

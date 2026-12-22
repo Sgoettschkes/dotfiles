@@ -1,10 +1,14 @@
 #!/bin/bash
 
-# Sets up Paseo: installs the plugins below on the local daemon.
-# Plugins are trusted, unsandboxed code, so the global switch (pluginsEnabled
-# in ~/.paseo/config.json) is left to the user: Settings → Plugins.
+# Sets up Paseo: applies the shared daemon settings, then installs the plugins
+# below.
+# ~/.paseo/config.json isn't symlinked: Paseo rewrites it itself, and it also
+# holds machine-specific keys (listen address, plugin checkout paths). Only the
+# keys in paseo/config.json are touched.
 
 set -e
+
+DOTFILES_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )/.." && pwd )"
 
 GREEN='\033[0;32m'
 RED='\033[0;31m'
@@ -16,34 +20,49 @@ if ! command -v paseo &> /dev/null; then
     exit 1
 fi
 
-if [ "$(jq -r '.pluginsEnabled // false' "$HOME/.paseo/config.json" 2>/dev/null)" != "true" ]; then
-    echo -e "${YELLOW}⚠️  Plugins are disabled on this daemon. Enable them in Paseo → Settings → Plugins, then rerun.${NC}"
-    exit 1
-fi
+echo "Applying daemon settings..."
+
+# paseo/config.json maps config paths to values. Each one is set on its own
+# with 'paseo daemon config set', which validates it and reloads the daemon;
+# values already in place are skipped.
+while read -r key; do
+    value=$(jq -cS --arg key "$key" '.[$key]' "$DOTFILES_DIR/paseo/config.json")
+    current=$(paseo daemon config get "$key" --json | jq -cS '.value')
+    printf "  %s ... " "$key"
+    if [ "$current" = "$value" ]; then
+        printf "${GREEN}kept (up to date)${NC}\n"
+    elif paseo daemon config set "$key" "$value" > /dev/null; then
+        printf "${GREEN}set${NC}\n"
+    else
+        printf "${RED}failed (paseo daemon config set $key)${NC}\n"
+        exit 1
+    fi
+done < <(jq -r 'keys_unsorted[]' "$DOTFILES_DIR/paseo/config.json")
+echo
 
 echo "Installing plugins..."
 
-# install_plugin <id> <source>
-# Kept if already installed; update with 'paseo plugin update <id>'.
+# install_plugin <id> <source> <tag>
+# Kept if already installed, whatever its version.
 install_plugin() {
     local id=$1
     local source=$2
+    local tag=$3
     printf "  %s ... " "$id"
     if paseo plugin ls --json 2>/dev/null | jq -e --arg id "$id" 'any(.[]; .id == $id)' > /dev/null; then
         printf "${GREEN}kept (already installed)${NC}\n"
         return 0
     fi
-    if paseo plugin install "$source" &> /dev/null; then
-        printf "${GREEN}installed${NC}\n"
+    if paseo plugin install "$source" --ref "$tag" &> /dev/null; then
+        printf "${GREEN}installed $tag${NC}\n"
     else
-        printf "${RED}failed (paseo plugin install $source)${NC}\n"
+        printf "${RED}failed (paseo plugin install $source --ref $tag)${NC}\n"
         return 1
     fi
 }
 
-install_plugin paseo-inkwell-chat git:zimakki/paseo-inkwell-chat
-install_plugin paseo-open-edits git:zimakki/paseo-open-edits
-install_plugin paseo-project-styles git:zimakki/paseo-project-styles
+install_plugin sidebar-style git:Sgoettschkes/paseo-sidebar-style v1.1
+install_plugin better-chat git:Sgoettschkes/paseo-better-chat v1.0
 
 echo
 echo -e "${GREEN}Paseo setup complete.${NC}"
