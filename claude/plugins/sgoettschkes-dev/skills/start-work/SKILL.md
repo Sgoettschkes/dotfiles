@@ -45,7 +45,7 @@ Read the `paseo-handoff` skill (and the `paseo` skill it requires) and follow it
 
 1. `git fetch origin main`, so the branch starts from the current `origin/main`.
 2. `inspect_workspace` (no id) for the current workspace's `projectId`.
-3. `create_workspace` with `isolation: "worktree"`, `mode: "branch-off"`, `branchName: <branch>`, `baseBranch: "origin/main"`, `worktreeSlug: <branch>`, `projectId`, and `title: <ticket title>`. If the branch already exists, use `mode: "checkout-branch"` with `branch: <branch>` instead. Note the returned `workspaceId` and `cwd` — the worktree path.
+3. `create_workspace` with `isolation: "worktree"`, `mode: "branch-off"`, `branchName: <branch>`, `baseBranch: "origin/main"`, `worktreeSlug: <branch>`, `projectId`, and `title: <branch>`. If the branch already exists, use `mode: "checkout-branch"` with `branch: <branch>` instead. Note the returned `workspaceId` and `cwd` — the worktree path.
 
 Paseo runs the `paseo.json` setup (env, build, dev DB clone, migrations, test DB) **in the background** after `create_workspace` returns, and neither MCP nor the CLI reports its status. Wait for it before §5, because the new agent must not run `mix` in a half-built worktree. Setup takes a few minutes; every setup command runs with the worktree as its cwd, so it is finished once no process has that cwd for 30 seconds:
 
