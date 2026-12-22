@@ -1,15 +1,15 @@
 ---
 name: start-work
-description: Take a piece of dev work from a Notion 🔨 Product Backlog ticket all the way to a fresh Claude session implementing it in an isolated git worktree. Arrive at a ticket one of three ways — create a new ticket, work a specific existing ticket, or browse/filter the backlog (e.g. limited to one Epic) — then warn if the chosen ticket isn't "Selected for development" or is assigned to someone else, claim it, create a worktree via bin/wt-new, ask how the new session should start (/phx:plan then /phx:work, /phx:quick, plain implementation, or wait for the user), write the full ticket/PR/Epic briefing to .claude/plans/<slug>/initial.md in the worktree, and launch a new Claude session in it via ao-open-worktree. Use when the user says "do dev work", "start dev work", "work a ticket", "spin up a worktree for …", "pick up the next ticket and start building", etc.
+description: Take a piece of dev work from a Notion 🔨 Product Backlog ticket all the way to a fresh Claude session implementing it in an isolated git worktree. Arrive at a ticket one of three ways — create a new ticket, work a specific existing ticket, or browse/filter the backlog (e.g. limited to one Epic) — then warn if the chosen ticket isn't "Selected for development" or is assigned to someone else, claim it, create a Paseo worktree workspace in the current project via the paseo-handoff skill and wait for its setup, ask how the new session should start (/phx:plan then /phx:work, /phx:quick, plain implementation, or wait for the user), write the full ticket/PR/Epic briefing to .claude/plans/<slug>/initial.md in the worktree, and hand off to a new Claude agent in that workspace. Use when the user says "do dev work", "start dev work", "work a ticket", "spin up a worktree for …", "pick up the next ticket and start building", etc.
 ---
 
 # Do dev work
 
-Get from "I want to work on something" to a fresh Claude session implementing it in its own git worktree. Run everything from the **access_owl** repository root.
+Get from "I want to work on something" to a fresh Claude agent implementing it in its own Paseo worktree workspace. Run everything from a Paseo agent in the **access_owl** project's main checkout.
 
 Two Claude instances are involved:
 - **This (orchestrator) instance**: steps 1–5 — arrive at a ticket, validate/claim, create the worktree, pick the start mode, write the handoff file, launch the new session.
-- **The new instance** (started by `ao-open-worktree`): step 6 — starts the way the chosen mode says, and suggests review/walk-through when they apply. Its briefing lives in `.claude/plans/<slug>/initial.md` (written in §5), not in its first prompt.
+- **The new instance** (a Paseo agent created through the `paseo-handoff` skill): step 6 — starts the way the chosen mode says, and suggests review/walk-through when they apply. Its briefing lives in `.claude/plans/<slug>/initial.md` (written in §5), not in its first prompt.
 
 Pairs with `accessowl-fix-notion-ticket` (single-instance variant) and the team conventions in `.claude/memory/`.
 
@@ -37,15 +37,35 @@ State what you found and ask whether to proceed. Never silently claim a ticket t
 
 Once cleared: `notion-update-page` with `command: update_properties`, `properties: {"Status": "In progress", "Assign": "[\"<user-id>\"]"}`.
 
-## 3. Create the worktree
+## 3. Create the worktree workspace
 
-Pick a **short** branch name — kebab-case, ~2–4 meaningful words from the ticket title, no ticket-id noise (e.g. `app-hub-experimental2-gate`, not `app-hub-gate-web-request-flow-on-experimental2-feature-flag`). `bin/wt-new` derives the worktree dir and dev/test DB suffixes from it, so keep it tight.
+Pick a **short** branch name — kebab-case, ~2–4 meaningful words from the ticket title, no ticket-id noise (e.g. `app-hub-experimental2-gate`, not `app-hub-gate-web-request-flow-on-experimental2-feature-flag`). It is also the worktree slug, and `.paseo/worktree.exs` derives the dev/test DB suffixes from the slug (47 characters at most), so keep it tight.
+
+Read the `paseo-handoff` skill (and the `paseo` skill it requires) and follow its workspace step with these values:
+
+1. `git fetch origin main`, so the branch starts from the current `origin/main`.
+2. `inspect_workspace` (no id) for the current workspace's `projectId`.
+3. `create_workspace` with `isolation: "worktree"`, `mode: "branch-off"`, `branchName: <branch>`, `baseBranch: "origin/main"`, `worktreeSlug: <branch>`, `projectId`, and `title: <ticket title>`. If the branch already exists, use `mode: "checkout-branch"` with `branch: <branch>` instead. Note the returned `workspaceId` and `cwd` — the worktree path.
+
+Paseo runs the `paseo.json` setup (env, build, dev DB clone, migrations, test DB) **in the background** after `create_workspace` returns, and neither MCP nor the CLI reports its status. Wait for it before §5, because the new agent must not run `mix` in a half-built worktree. Setup takes a few minutes; every setup command runs with the worktree as its cwd, so it is finished once no process has that cwd for 30 seconds:
 
 ```bash
-bin/wt-new <branch>
+WT=<worktree-path>; idle=0
+until [ $idle -ge 3 ]; do
+  sleep 10
+  if lsof -d cwd -Fn 2>/dev/null | grep -qxF "n$WT"; then idle=0; else idle=$((idle+1)); fi
+done
 ```
 
-This clones the dev DB and sets up the test DB — takes a few minutes; let it finish. Note the printed worktree path (e.g. `../access_owl-<branch>`).
+Run it with a 10-minute timeout. Then check the result — Paseo shows no error to this session when a setup step fails:
+
+```bash
+cd <worktree-path> && grep -E '^export (PASEO_WORKTREE|DATABASE_NAME|TEST_DATABASE_NAME|PORT|TEST_PORT)=' .env.local
+PGPASSWORD=postgres psql -h localhost -U postgres -tAc "SELECT datname FROM pg_database WHERE datname IN ('<dev-db>', '<test-db>')"
+PGPASSWORD=postgres psql -h localhost -U postgres -d <test-db> -tAc "SELECT count(*) FROM schema_migrations"
+```
+
+All five variables, both DBs and a non-zero migration count mean setup succeeded. Anything missing → setup failed: stop, tell the user which part is missing, and point them at the workspace's setup output in the Paseo app. Don't hand off into a broken worktree.
 
 ## 4. Choose the start mode
 
@@ -58,31 +78,32 @@ Ask the user via `AskUserQuestion` how the new session should start — every ti
 | **Implement directly** | C | implements straight from the briefing — no phx skills mentioned |
 | **Wait for me** | D | confirms it's briefed, then waits for the user — no phx skills mentioned |
 
-## 5. Write the handoff file & launch the new session
+## 5. Write the handoff file & hand off to the new agent
 
-The new session starts cold; its entire briefing lives in a handoff file inside the worktree, and the launch prompt is only a pointer to it.
+The new agent starts cold; its entire briefing lives in a handoff file inside the worktree, and its initial prompt is only a pointer to it. The file, not the prompt, is the briefing because `sgoettschkes-dev:finish-work` reads the ticket URL from it later.
 
 1. Use the branch name as the **slug**.
-2. Fill in the template at `references/initial-template.md` in this skill's base directory: replace every `{placeholder}` with what §§1–4 gathered (including `{worktree-path}` — the absolute worktree path printed by `bin/wt-new`), keep only the "Your remaining steps" variant for the chosen mode, drop the sections the template marks as deletable when they don't apply, and let nothing template-ish (placeholders, variant labels, fill-in instructions) survive into the result. Surface anything from the ticket comments the new session can't re-derive from the ticket page itself.
+2. Fill in the template at `references/initial-template.md` in this skill's base directory: replace every `{placeholder}` with what §§1–4 gathered (including `{worktree-path}` — the absolute worktree path (`cwd`) returned by `create_workspace`), keep only the "Your remaining steps" variant for the chosen mode, drop the sections the template marks as deletable when they don't apply, and let nothing template-ish (placeholders, variant labels, fill-in instructions) survive into the result. Surface anything from the ticket comments the new session can't re-derive from the ticket page itself.
 
-   Four sections are mandatory in every mode — never trim, shorten, or reword them, and never mark them deletable:
-   - **"STOP — environment rule for every mix command"**: every `mix` command in a worktree must be run as `source .env.local && mix …` in the same shell invocation; the section is the only thing that tells the fresh session so.
-   - **"First: sync with main"**: fetches `origin/main` and rebases the new branch onto it before any work starts, because `bin/wt-new` branches off a possibly stale local `main`.
+   Three sections are mandatory in every mode — never trim, shorten, or reword them, and never mark them deletable:
+   - **"First: sync with main"**: fetches `origin/main` and rebases the new branch onto it before any work starts, because `origin/main` may have moved since the worktree was created.
    - **"Review & verification"**: tells the new session to suggest `accessowl-review` after significant code changes and `accessowl-walk-through-change` for visual changes.
-   - **"Plan file blocks"**: propagates both of the above into any plan file, the only context that survives a `/clear`.
+   - **"Plan file block"**: propagates the review/walk-through suggestion into any plan file, the only context that survives a `/clear`.
 
    For modes C and D, the result must not mention any phx skill.
 3. Write it to `<worktree-path>/.claude/plans/<slug>/initial.md`.
-4. Launch:
+4. Hand off by following the `paseo-handoff` skill's agent step, with these overrides:
+   - **Profile**: call `list_profiles` as the handoff skill says. When no profile fits, use `provider: "claude/<model this session runs on>"` with `settings.modeId: "auto"`, and tell the user you fell back.
+   - **Placement**: `workspaceId` of the workspace from §3.
+   - **Title**: `[Handoff] <ticket title>`, trimmed to 60 characters.
+   - **Initial prompt**: `Follow .claude/plans/<slug>/initial.md — it is your full briefing from the sgoettschkes-dev:start-work skill.` — instead of the handoff skill's inline briefing template.
 
-```
-ao-open-worktree <worktree-path> "Follow .claude/plans/<slug>/initial.md — it is your full briefing from the sgoettschkes-dev:start-work skill."
-```
+   Verify parentage as the handoff skill says, and don't wait or poll for the agent.
 
 ## 6. In the new instance — reference only, nothing to do here
 
-`initial.md` carries the new session's steps for the chosen mode. In mode A it writes the `source .env.local` environment section plus the review/walk-through suggestion checkbox into the plan file (verbatim text in the template), so the session executing `/phx:work` after the `/clear` still gets both. In every mode it suggests **accessowl-review** after significant code changes and **accessowl-walk-through-change** for visual changes — suggest only, never run unasked.
+`initial.md` carries the new session's steps for the chosen mode. In mode A it writes the review/walk-through suggestion checkbox into the plan file (verbatim text in the template), so the session executing `/phx:work` after the `/clear` still gets it. In every mode it suggests **accessowl-review** after significant code changes and **accessowl-walk-through-change** for visual changes — suggest only, never run unasked.
 
 ## Done
 
-Before launching, re-read the written `initial.md` and confirm: the environment-rule section survived intact with the real worktree path substituted, the "First: sync with main" section is present, the "Review & verification" and "Plan file blocks" sections are present, and exactly one "Your remaining steps" variant remains. Then report back: the ticket (title + URL), its claimed state, the branch/worktree path and ports, the handoff file path (`.claude/plans/<slug>/initial.md`), and the chosen start mode with what the new session is doing now. This instance's job ends there.
+Before launching, re-read the written `initial.md` and confirm: the "First: sync with main", "Review & verification" and "Plan file block" sections are present, and exactly one "Your remaining steps" variant remains. Then report back: the ticket (title + URL), its claimed state, the branch, workspace id and worktree path, the ports and DB names from the worktree's `.env.local`, the handoff file path (`.claude/plans/<slug>/initial.md`), the agent id, and the chosen start mode with what the new agent is doing now. Mention that the agent stays in this session's subagent track until the user detaches it. This instance's job ends there.

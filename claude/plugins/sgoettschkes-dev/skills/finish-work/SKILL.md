@@ -1,19 +1,21 @@
 ---
 name: finish-work
-description: Close out a finished piece of dev work — the mirror of [[sgoettschkes-dev:start-work]]. Verifies the PR actually merged, stops the worktree's dev server, sets the Notion 🔨 Product Backlog ticket to Completed, saves the session's learnings and logs the task via sgoettschkes-dev:claude-save-context, removes the git worktree plus its dev/test DBs via bin/wt-rm (access_owl repo only), and deletes the branch on GitHub. Use when the user says "finish dev work", "wrap up this ticket", "the PR is merged, clean up", "close out the worktree", "done with this branch", etc.
+description: Close out a finished piece of dev work — the mirror of [[sgoettschkes-dev:start-work]]. Verifies the PR actually merged, stops the worktree's dev server, sets the Notion 🔨 Product Backlog ticket to Completed, saves the session's learnings and logs the task via sgoettschkes-dev:claude-save-context, deletes the branch on GitHub, and archives the Paseo workspace, whose teardown drops the dev/test DBs and removes the worktree. Use when the user says "finish dev work", "wrap up this ticket", "the PR is merged, clean up", "close out the worktree", "done with this branch", etc.
 ---
 
 # Finish dev work
 
-Take a merged piece of dev work and leave nothing behind: dev server stopped, ticket closed, learnings saved, task logged, worktree and DBs gone, branch deleted locally and on GitHub.
+Take a merged piece of dev work and leave nothing behind: dev server stopped, ticket closed, learnings saved, task logged, worktree and DBs gone, branch deleted on GitHub, Paseo workspace archived.
 
-Pairs with `sgoettschkes-dev:start-work` (which created the ticket claim, the worktree, and the briefing file this skill reads).
+Run it from the Paseo agent inside the worktree workspace. Archiving that workspace stops this agent, so the archive is the very last action.
+
+Pairs with `sgoettschkes-dev:start-work` (which created the ticket claim, the Paseo worktree workspace, and the briefing file this skill reads).
 
 Run the steps in order. §2 is a gate: nothing after it runs while the PR is unmerged.
 
 ## 1. Gather context — before anything is deleted
 
-Everything that lives in the worktree (the `.claude/plans/<slug>/` briefing and plan, local commit messages, `.env.local`) disappears in §7. Collect all of it now.
+Everything that lives in the worktree (the `.claude/plans/<slug>/` briefing and plan, local commit messages, `.env.local`) disappears in §8. Collect all of it now.
 
 ```bash
 git rev-parse --abbrev-ref HEAD                                        # branch
@@ -21,6 +23,8 @@ git rev-parse --show-toplevel                                          # this wo
 git worktree list --porcelain | awk '/^worktree / {print $2; exit}'     # main checkout
 gh pr view <branch> --json number,url,title,state,mergedAt,mergeCommit,baseRefName
 ```
+
+The **workspace**: `inspect_workspace` with no id returns this agent's workspace — note its `workspaceId`, `cwd` and `isolation`. Read `DATABASE_NAME`, `TEST_DATABASE_NAME` and `PORT` from `<worktree>/.env.local`.
 
 The **Notion ticket URL**, in order of preference:
 
@@ -41,11 +45,9 @@ Also report which branch it merged into (`baseRefName`) — the ticket only move
 
 ## 3. Stop the dev server
 
-Early, and well before §7: live connections to the dev DB make `dropdb` fail, and `bin/wt-rm` swallows dropdb errors (`|| true`) — a running server means the worktree vanishes while its DBs stay behind as orphans.
+Early, and well before §8: live connections to the dev DB make `dropdb` fail, and the Paseo teardown only logs dropdb errors — a running server means the worktree vanishes while its DBs stay behind as orphans.
 
-The dev server runs as a **background shell of this Claude session** (it was started here with `run_in_background`). So terminate that shell — no port hunting, no pid guessing. List the session's background shells, identify the `mix phx.server` one, and kill it through the harness (`/bashes`, or the kill-shell / task-stop tool). Confirm it reports as killed.
-
-No such background shell → the server is running outside this session (another pane, another Claude session). Then say so and ask the user to stop it, or, with their go-ahead, fall back to the port: `PORT` from `<worktree>/.env.local`, `lsof -ti tcp:<PORT>`, verify the pid's cwd is this worktree (`lsof -a -p <pid> -d cwd`) before `kill`. Never kill a process whose cwd is a different worktree.
+The dev server normally runs as the workspace's **"Phoenix server"** script. `list_workspace_scripts` for this workspace; when it is running, `stop_workspace_script` with that name and confirm the returned status shows it stopped.
 
 ## 4. Complete the Notion ticket
 
@@ -66,32 +68,16 @@ Invoke the `sgoettschkes-dev:claude-save-context` skill. It logs the task itself
 
 Hand it two overrides:
 
-- **Versioned edits go to the main checkout, uncommitted.** The worktree's branch is already merged and §7 deletes it, so anything written or committed there is lost. Read and edit each versioned target at the same relative path under `<main-checkout>`, and skip its commit offer — the user ships those edits later.
+- **Versioned edits go to the main checkout, uncommitted.** The worktree's branch is already merged and §8 removes the worktree, so anything written or committed there is lost. Read and edit each versioned target at the same relative path under `<main-checkout>`, and skip its commit offer — the user ships those edits later.
 - **Log entry.** The PR is merged, so the entry's verb says so — "Shipped X" / "Merged X", never "Opened PR for X". Hand it the PR URL and the ticket URL to inline.
 
 Both skills own their approval dialogs; don't pre-approve or bypass them.
 
 ## 6. Confirm the destructive cleanup
 
-§7 and §8 delete the worktree, drop both DBs, and delete the branch locally and on the remote. None of that is reversible. Get an explicit go-ahead via `AskUserQuestion` first, listing exactly what goes: worktree path, dev DB, test DB, local branch, remote branch.
+§7 and §8 delete the remote branch, archive the workspace, remove the worktree and drop both DBs. None of that is reversible. Get an explicit go-ahead via `AskUserQuestion` first, listing exactly what goes: workspace, worktree path, dev DB, test DB, remote branch — and that archiving ends this agent.
 
-## 7. Remove the worktree — access_owl repo only
-
-Only for the **access_owl** repo, which is where `bin/wt-rm` and the per-worktree DBs exist. Any other repo: skip this step and say why.
-
-```bash
-cd <main-checkout> && bin/wt-rm <branch> -db -y
-```
-
-- Run it from the **main checkout** — git refuses to remove the worktree you are standing in.
-- `-db` (or `--delete-branch`) also deletes the local branch. Note the spelling: `--db` is **not** a valid flag, `wt-rm` exits with `unknown flag: --db`.
-- `-y` skips wt-rm's own prompt because §6 already got the confirmation.
-- Postgres must be up; `wt-rm` aborts early otherwise rather than orphaning DBs. Start it and re-run.
-- Uncommitted changes make `git worktree remove` fail. Show the user what's dirty (`git -C <worktree> status --short`) and ask before adding `--force` — that throws the changes away.
-
-If this Claude session's cwd is inside the removed worktree, that directory no longer exists: every later command needs an absolute path or a `cd` to the main checkout, and the user's shell in that pane is stranded. Tell them.
-
-## 8. Delete the remote branch
+## 7. Delete the remote branch
 
 Through the **GitHub CLI**:
 
@@ -102,6 +88,15 @@ gh api -X DELETE repos/{owner}/{repo}/git/refs/heads/<branch>   # delete it
 
 Repos with "automatically delete head branches" on remove the branch at merge time — a 404 on the first call means done, not an error.
 
+## 8. Archive the workspace
+
+Archiving does the cleanup: it runs the `paseo.json` teardown (drops the dev and test DBs) and then removes the worktree directory.
+
+1. Give the final report (see Done) **before** archiving — this agent stops when the archive runs.
+2. `archive_workspace` with this `workspaceId`. If it reports warnings (uncommitted changes, another running agent), nothing changed: show them, with `git -C <worktree> status --short` for a dirty tree, and pass `force: true` only after the user agrees — that throws the changes away.
+
+If teardown fails or times out, Paseo still archives the workspace but leaves the worktree on disk, and a failed `dropdb` is appended to `<main-checkout>/.git/paseo-teardown-errors.log`. The report tells the user to check both.
+
 ## Done
 
-Report, one line each: the PR (number, URL, merged into which branch), the dev server (shell killed, or nothing running), the ticket's new status, which files save-context left uncommitted in the main checkout, where the task got logged, the worktree and DBs dropped plus the local branch, and the remote branch. Name every step that was skipped and why.
+Report, one line each, before §8's archive: the PR (number, URL, merged into which branch), the dev server (script stopped, or nothing running), the ticket's new status, which files save-context left uncommitted in the main checkout, where the task got logged, the remote branch, and what the archive will remove (workspace, worktree path, dev and test DB names) plus where to look if it doesn't (`<main-checkout>/.git/paseo-teardown-errors.log`, the worktree path still existing). Name every step that was skipped and why.
