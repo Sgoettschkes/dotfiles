@@ -17,6 +17,24 @@
         "{{{prompt}}}"
       ],
       "icon": "codex"
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "command": "agy",
+      "args": [
+        "{{{prompt}}}"
+      ],
+      "icon": "agy"
+    },
+    {
+      "id": "mistral-vibe",
+      "name": "Mistral Vibe",
+      "command": "vibe",
+      "args": [
+        "{{{prompt}}}"
+      ],
+      "icon": "mistral-vibe"
     }
   ],
   "daemon.agentProfiles": [
@@ -34,10 +52,6 @@
     "https://app.paseo.sh"
   ],
   "app.baseUrl": "https://app.paseo.sh",
-  "agents.providers": {
-    "antigravity": {
-      "enabled": true
-    }
-  },
+  "agents.resumeOnStartup": true,
   "pluginsEnabled": true
 }
