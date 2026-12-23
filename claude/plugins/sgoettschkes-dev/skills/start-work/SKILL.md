@@ -9,7 +9,7 @@ Get from "I want to work on something" to a fresh Claude agent implementing it i
 
 Two Claude instances are involved:
 - **This (orchestrator) instance**: steps 1–5 — arrive at a ticket, validate/claim, create the worktree, pick the start mode, write the handoff file, launch the new session.
-- **The new instance** (a Paseo agent created through the `paseo-handoff` skill): step 6 — starts the way the chosen mode says, and suggests review/walk-through when they apply. Its briefing lives in `.claude/plans/<slug>/initial.md` (written in §5), not in its first prompt.
+- **The new instance** (a stand-alone Paseo agent created through the `paseo-handoff` skill, not a subagent of this one): step 6 — starts the way the chosen mode says, and suggests review/walk-through when they apply. Its briefing lives in `.claude/plans/<slug>/initial.md` (written in §5), not in its first prompt.
 
 Pairs with `accessowl-fix-notion-ticket` (single-instance variant) and the team conventions in `.claude/memory/`.
 
@@ -95,10 +95,11 @@ The new agent starts cold; its entire briefing lives in a handoff file inside th
 4. Hand off by following the `paseo-handoff` skill's agent step, with these overrides:
    - **Profile**: call `list_profiles` as the handoff skill says. When no profile fits, use `provider: "claude/<model this session runs on>"` with `settings.modeId: "auto"`, and tell the user you fell back.
    - **Placement**: `workspaceId` of the workspace from §3.
+   - **Stand-alone**: pass `detached: true`, so the new agent has no parent link, isn't nested under this session and isn't archived with it. This overrides the handoff skill's rule against creating detached agents. With `detached: true`, `subscribe` defaults to `false`; leave it that way.
    - **Title**: `[Handoff] <ticket title>`, trimmed to 60 characters.
    - **Initial prompt**: `Follow .claude/plans/<slug>/initial.md — it is your full briefing from the sgoettschkes-dev:start-work skill.` — instead of the handoff skill's inline briefing template.
 
-   Verify parentage as the handoff skill says, and don't wait or poll for the agent.
+   Instead of the handoff skill's parentage check, confirm the agent is stand-alone: `create_agent` returned `detached: true`, and `get_agent_status` shows no `paseo.parent-agent-id` in `snapshot.labels`. Don't wait or poll for the agent.
 
 ## 6. In the new instance — reference only, nothing to do here
 
@@ -106,4 +107,4 @@ The new agent starts cold; its entire briefing lives in a handoff file inside th
 
 ## Done
 
-Before launching, re-read the written `initial.md` and confirm: the "First: sync with main", "Review & verification" and "Plan file block" sections are present, and exactly one "Your remaining steps" variant remains. Then report back: the ticket (title + URL), its claimed state, the branch, workspace id and worktree path, the ports and DB names from the worktree's `.env.local`, the handoff file path (`.claude/plans/<slug>/initial.md`), the agent id, and the chosen start mode with what the new agent is doing now. Mention that the agent stays in this session's subagent track until the user detaches it. This instance's job ends there.
+Before launching, re-read the written `initial.md` and confirm: the "First: sync with main", "Review & verification" and "Plan file block" sections are present, and exactly one "Your remaining steps" variant remains. Then report back: the ticket (title + URL), its claimed state, the branch, workspace id and worktree path, the ports and DB names from the worktree's `.env.local`, the handoff file path (`.claude/plans/<slug>/initial.md`), the agent id, and the chosen start mode with what the new agent is doing now. Mention that the agent runs stand-alone in its workspace, not as a subagent of this session. This instance's job ends there.
