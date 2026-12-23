@@ -61,8 +61,9 @@ install_plugin() {
     fi
 }
 
-install_plugin sidebar-style git:Sgoettschkes/paseo-sidebar-style v1.1
-install_plugin better-chat git:Sgoettschkes/paseo-better-chat v1.0
+install_plugin sidebar-style git:Sgoettschkes/paseo-sidebar-style v1.2
+install_plugin better-chat git:Sgoettschkes/paseo-better-chat v2.0
+install_plugin command-extras git:Sgoettschkes/paseo-command-extras v1.0
 
 echo
 echo -e "${GREEN}Paseo setup complete.${NC}"
