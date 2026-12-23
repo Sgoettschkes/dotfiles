@@ -22,11 +22,12 @@ Sets up my macOS machines and keeps them in sync. Configs are symlinked from thi
 7. Paseo: `make paseo` (settings + plugins).
 8. Local LLMs (optional, several GB): `make ollama`.
 9. By hand:
-   - Machine-specific SSH hosts in `~/.ssh/config.local`.
-   - 1Password: Settings → Developer → "Integrate with 1Password CLI", and Touch ID under Security. Don't add accounts to `op` with the master password.
-   - iTerm2: pick a Nerd Font (Profiles → Text).
-   - Rectangle: import `rectangle/config.json`.
-   - Nirvana: install from the Mac App Store.
+    - Machine-specific SSH hosts in `~/.ssh/config.local`.
+    - 1Password: Settings → Developer → "Integrate with 1Password CLI", and Touch ID under Security.
+    - Paseo: pick a Nerd Font (and font size) for the Terminal (Settings → Appearance → Code Font)
+    - iTerm2: pick a Nerd Font (Profiles → Text).
+    - Rectangle: import `rectangle/config.json`.
+    - Nirvana: install from the Mac App Store.
 
 ## Keeping machines in sync
 
