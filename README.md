@@ -4,12 +4,12 @@ Sets up my macOS machines and keeps them in sync. Configs are symlinked from thi
 
 ## New machine
 
-1. Clone and install (Homebrew, CLI tools, apps, fonts, shell, symlinks; `install.sh` has the full list):
+1. Clone and install (Homebrew, CLI tools, apps, fonts, shell, symlinks; `setup.sh` has the full list):
 
    ```bash
    git clone https://github.com/Sgoettschkes/dotfiles.git ~/.dotfiles
    cd ~/.dotfiles
-   make install
+   make setup
    ```
 
    Existing files are moved to `*.backup`.
@@ -31,7 +31,7 @@ Sets up my macOS machines and keeps them in sync. Configs are symlinked from thi
 ## Keeping machines in sync
 
 - **Pull**: `git pull`. Symlinked configs apply immediately.
-- **New software or `bin/` script**: rerun `make install`.
+- **New software or `bin/` script**: rerun `make setup`.
 - **Changed plugins or models**: rerun `make claude`, `make paseo` or `make ollama`.
 - **Paseo settings**: shared daemon settings live in `paseo/config.json`. Rerun `make paseo`; changes made in the app go into that file by hand.
 - **Claude `settings.json`** is copied, not symlinked (Claude replaces symlinks on write). Compare and merge by hand:

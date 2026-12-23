@@ -1,7 +1,7 @@
 # Makefile for dotfiles management
 # Run 'make help' for usage information
 
-.PHONY: help install clean asdf asdf-clean claude codex vibe gemini paseo ollama
+.PHONY: help setup clean asdf asdf-clean claude codex vibe gemini paseo ollama
 
 # Default target
 .DEFAULT_GOAL := help
@@ -19,9 +19,9 @@ help: ## Show this help message
 	@echo "Targets:"
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "  $(GREEN)%-15s$(NC) %s\n", $$1, $$2}'
 
-install: ## Install dotfiles (run install.sh)
-	@echo "$(YELLOW)Installing dotfiles...$(NC)"
-	@./install.sh
+setup: ## Set up dotfiles (run setup.sh)
+	@echo "$(YELLOW)Setting up dotfiles...$(NC)"
+	@./setup.sh
 
 clean: ## Remove all dotfile symlinks
 	@echo "$(YELLOW)Cleaning dotfiles...$(NC)"

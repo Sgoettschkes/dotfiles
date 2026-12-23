@@ -46,7 +46,7 @@ fi
 echo
 
 if ! command -v claude &> /dev/null; then
-    echo "Error: claude is not installed. Run 'make install' first."
+    echo "Error: claude is not installed. Run 'make setup' first."
     exit 1
 fi
 

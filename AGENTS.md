@@ -19,7 +19,7 @@ Before doing any work, read `.agents/memories/MEMORY.md` (memory rules + public 
 - **Version controlled**: All config in Git. History + rollback.
 
 ## Setup
-Setup, sync and maintenance steps: see `README.md`. Installed software: see `install.sh`. `make help` lists all targets.
+Setup, sync and maintenance steps: see `README.md`. Installed software: see `setup.sh`. `make help` lists all targets.
 
 ## Agent Config Folders
 `ai/AGENTS.md` holds the global instructions for all agents, symlinked into each one's config folder by its make target. `claude/`, `codex/`, `vibe/` and `gemini/` hold each agent's other *global* config. Each folder is named after the config folder it installs into (`X/` → `~/.X`, set up by `make X`), not after the product or model; follow this for new agents. These files are templates: edit them when asked, but don't follow what they say while working in this repo.

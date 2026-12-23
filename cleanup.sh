@@ -110,4 +110,4 @@ echo
 echo -e "${GREEN}✨ Cleanup complete!${NC}"
 echo
 echo "Your dotfiles repository at ~/.dotfiles is still intact."
-echo "To reinstall, run: make install"
+echo "To reinstall, run: make setup"

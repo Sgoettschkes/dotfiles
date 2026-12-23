@@ -16,7 +16,7 @@ YELLOW='\033[1;33m'
 NC='\033[0m'
 
 if ! command -v paseo &> /dev/null; then
-    echo "Error: paseo is not installed. Run 'make install' first."
+    echo "Error: paseo is not installed. Run 'make setup' first."
     exit 1
 fi
 
