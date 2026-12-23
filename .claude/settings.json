@@ -17,5 +17,17 @@
     "anthropic-skills:pptx": "off",
     "anthropic-skills:skill-creator": "off",
     "anthropic-skills:xlsx": "off"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$HOME/.dotfiles/.agents/memories/MEMORY.local.md\"; if [ -f \"$f\" ]; then echo \"Contents of $f (private memory index):\"; cat \"$f\"; fi"
+          }
+        ]
+      }
+    ]
   }
 }
