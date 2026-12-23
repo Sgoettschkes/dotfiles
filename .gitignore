@@ -7,3 +7,4 @@
 # Agent local files
 .agents/memories/MEMORY.local.md
 .agents/memories/local/
+.claude/settings.local.json

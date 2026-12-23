@@ -17,8 +17,5 @@
     "anthropic-skills:pptx": "off",
     "anthropic-skills:skill-creator": "off",
     "anthropic-skills:xlsx": "off"
-  },
-  "enabledPlugins": {
-    "sgoettschkes-dev@dotfiles": true
   }
 }
