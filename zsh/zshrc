@@ -30,9 +30,6 @@ path+=$ASDF_DATA_DIR/shims
 # Add stack (haskell) path
 path+=~/.local/bin/
 
-# Add libpq (PostgreSQL client) path
-path+=/opt/homebrew/opt/libpq/bin
-
 # Add escript (mix) path
 path+=~/.mix/escripts
 
