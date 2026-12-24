@@ -82,7 +82,7 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
     BREW_CASKS=(
         1password-cli
         antigravity-cli
-        claude-code
+        claude-code@latest
         codex
         docker-desktop
         font-fira-code-nerd-font
