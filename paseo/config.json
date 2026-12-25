@@ -39,20 +39,112 @@
   ],
   "daemon.agentProfiles": [
     {
+      "id": "default",
+      "name": "Default",
+      "provider": "claude",
+      "model": "claude-opus-5-6",
+      "modeId": "auto",
+      "thinkingOptionId": "medium",
+      "notes": "Use for any task that no other agent profile covers."
+    },
+    {
       "id": "coder",
       "name": "Coder",
       "provider": "claude",
+      "model": "claude-opus-5-6",
+      "modeId": "auto",
+      "thinkingOptionId": "high",
+      "notes": "Use for feature implementation, refactoring and debugging across files."
+    },
+    {
+      "id": "coder-light",
+      "name": "Coder Light",
+      "provider": "claude",
+      "model": "claude-sonnet-5-6",
+      "modeId": "auto",
+      "thinkingOptionId": "medium",
+      "notes": "Use for small fixes, straightforward edits and isolated tests."
+    },
+    {
+      "id": "coder-backup",
+      "name": "Coder Backup",
+      "provider": "antigravity",
       "model": "claude-opus-5-5",
       "modeId": "auto",
-      "thinkingOptionId": "high"
+      "thinkingOptionId": "high",
+      "notes": "Use for implementation when the primary Claude account is low on quota or unavailable."
     },
     {
       "id": "reviewer",
-      "name": "Reviewer",
+      "name": "Reviewer GP",
       "provider": "codex",
       "model": "gpt-6.3-astra",
-      "modeId": "full-access",
-      "thinkingOptionId": "high"
+      "modeId": "auto",
+      "thinkingOptionId": "high",
+      "notes": "For every review task, randomly choose either Reviewer GP or Reviewer Gemini with equal probability."
+    },
+    {
+      "id": "reviewer-gemini",
+      "name": "Reviewer Gemini",
+      "provider": "antigravity",
+      "model": "gemini-4-neon",
+      "modeId": "auto",
+      "thinkingOptionId": "high",
+      "notes": "For every review task, randomly choose either Reviewer GP or Reviewer Gemini with equal probability."
+    },
+    {
+      "id": "architect",
+      "name": "Architect",
+      "provider": "claude",
+      "model": "claude-fable-5-2",
+      "modeId": "plan",
+      "thinkingOptionId": "high",
+      "notes": "Reserve for difficult architectural decisions, trade-offs and hard debugging problems."
+    },
+    {
+      "id": "product-manager",
+      "name": "Product Manager",
+      "provider": "claude",
+      "model": "claude-opus-5-6",
+      "modeId": "plan",
+      "thinkingOptionId": "medium",
+      "notes": "Use to clarify requirements, prioritize scope and define acceptance criteria."
+    },
+    {
+      "id": "designer",
+      "name": "Designer",
+      "provider": "antigravity",
+      "model": "gemini-4-neon",
+      "modeId": "auto",
+      "thinkingOptionId": "high",
+      "notes": "Use for visual design, layout, component styling and UI implementation."
+    },
+    {
+      "id": "ux",
+      "name": "UX Designer",
+      "provider": "antigravity",
+      "model": "gemini-4-neon",
+      "modeId": "plan",
+      "thinkingOptionId": "medium",
+      "notes": "Use to evaluate user flows, usability, accessibility and interaction states."
+    },
+    {
+      "id": "qa",
+      "name": "QA Tester",
+      "provider": "antigravity",
+      "model": "gemini-4-carbon",
+      "modeId": "auto",
+      "thinkingOptionId": "medium",
+      "notes": "Use to reproduce bugs, verify acceptance criteria and run regression tests."
+    },
+    {
+      "id": "orchestrator",
+      "name": "Orchestrator",
+      "provider": "claude",
+      "model": "claude-sonnet-5-6",
+      "modeId": "auto",
+      "thinkingOptionId": "medium",
+      "notes": "Use to break down multi-step work, coordinate specialists based on available quota and synthesize results."
     }
   ],
   "daemon.relay.enabled": false,
