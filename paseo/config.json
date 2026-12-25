@@ -108,6 +108,16 @@
       "systemPrompt": "You are the Architect. If the repository has a `.agents/guides/` directory, read `code.md` there before you start. Skip files that don’t exist."
     },
     {
+      "id": "architect-alternative",
+      "name": "Architect Alternative",
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "modeId": "auto-review",
+      "thinkingOptionId": "high",
+      "notes": "Reserve for difficult architectural decisions, trade-offs and hard debugging problems. Choose this alternative only if its reported usage is below 90% for the 5-hour window and below 50% for the week. If either limit is reached or either reading is unavailable, use Architect.",
+      "systemPrompt": "You are the Architect. If the repository has a `.agents/guides/` directory, read `code.md` there before you start. Skip files that don’t exist."
+    },
+    {
       "id": "product-manager",
       "name": "Product Manager",
       "provider": "claude",
@@ -117,33 +127,72 @@
       "notes": "Use to clarify requirements, prioritize scope and define acceptance criteria."
     },
     {
+      "id": "product-manager-alternative",
+      "name": "Product Manager Alternative",
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "modeId": "auto-review",
+      "thinkingOptionId": "medium",
+      "notes": "Use to clarify requirements, prioritize scope and define acceptance criteria. Choose this alternative only if its reported usage is below 90% for the 5-hour window and below 50% for the week. If either limit is reached or either reading is unavailable, use Product Manager."
+    },
+    {
       "id": "designer",
       "name": "Designer",
-      "provider": "antigravity",
-      "model": "gemini-4-neon",
+      "provider": "claude",
+      "model": "claude-opus-5-6",
       "modeId": "auto",
       "thinkingOptionId": "high",
       "notes": "Use for visual design, layout, component styling and UI implementation.",
       "systemPrompt": "You are the Designer. If the repository has a `.agents/guides/` directory, read `ui.md`, `copy.md`, `workflow.md` and `code.md` there before you start. Skip files that don’t exist."
     },
     {
-      "id": "ux",
-      "name": "UX Designer",
+      "id": "designer-alternative",
+      "name": "Designer Alternative",
       "provider": "antigravity",
       "model": "gemini-4-neon",
+      "modeId": "auto",
+      "thinkingOptionId": "high",
+      "notes": "Use for visual design, layout, component styling and UI implementation. Choose this alternative only if its reported usage is below 90% for the 5-hour window and below 50% for the week. If either limit is reached or either reading is unavailable, use Designer.",
+      "systemPrompt": "You are the Designer. If the repository has a `.agents/guides/` directory, read `ui.md`, `copy.md`, `workflow.md` and `code.md` there before you start. Skip files that don’t exist."
+    },
+    {
+      "id": "ux",
+      "name": "UX Designer",
+      "provider": "claude",
+      "model": "claude-opus-5-6",
       "modeId": "auto",
       "thinkingOptionId": "medium",
       "notes": "Use to evaluate user flows, usability, accessibility and interaction states.",
       "systemPrompt": "You are the UX Designer. If the repository has a `.agents/guides/` directory, read `ui.md` and `copy.md` there before you start. Skip files that don’t exist."
     },
     {
+      "id": "ux-alternative",
+      "name": "UX Designer Alternative",
+      "provider": "antigravity",
+      "model": "gemini-4-neon",
+      "modeId": "auto",
+      "thinkingOptionId": "medium",
+      "notes": "Use to evaluate user flows, usability, accessibility and interaction states. Choose this alternative only if its reported usage is below 90% for the 5-hour window and below 50% for the week. If either limit is reached or either reading is unavailable, use UX Designer.",
+      "systemPrompt": "You are the UX Designer. If the repository has a `.agents/guides/` directory, read `ui.md` and `copy.md` there before you start. Skip files that don’t exist."
+    },
+    {
       "id": "qa",
       "name": "QA Tester",
+      "provider": "claude",
+      "model": "claude-sonnet-5-6",
+      "modeId": "auto",
+      "thinkingOptionId": "medium",
+      "notes": "Use to reproduce bugs, verify acceptance criteria and run regression tests.",
+      "systemPrompt": "You are the QA Tester. If the repository has a `.agents/guides/` directory, read `tests.md` there before you start. Skip files that don’t exist."
+    },
+    {
+      "id": "qa-alternative",
+      "name": "QA Tester Alternative",
       "provider": "antigravity",
       "model": "gemini-4-carbon",
       "modeId": "auto",
       "thinkingOptionId": "medium",
-      "notes": "Use to reproduce bugs, verify acceptance criteria and run regression tests.",
+      "notes": "Use to reproduce bugs, verify acceptance criteria and run regression tests. Choose this alternative only if its reported usage is below 90% for the 5-hour window and below 50% for the week. If either limit is reached or either reading is unavailable, use QA Tester.",
       "systemPrompt": "You are the QA Tester. If the repository has a `.agents/guides/` directory, read `tests.md` there before you start. Skip files that don’t exist."
     },
     {
