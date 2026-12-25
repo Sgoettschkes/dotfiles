@@ -54,7 +54,8 @@
       "model": "claude-opus-5-6",
       "modeId": "auto",
       "thinkingOptionId": "high",
-      "notes": "Use for feature implementation, refactoring and debugging across files."
+      "notes": "Use for feature implementation, refactoring and debugging across files.",
+      "systemPrompt": "You are the Coder. If the repository has a `.agents/guides/` directory, read `code.md`, `tests.md` and `workflow.md` there before you start. Read `ui.md` and `copy.md` there only if you will change pages. Skip files that don’t exist."
     },
     {
       "id": "coder-light",
@@ -63,7 +64,8 @@
       "model": "claude-sonnet-5-6",
       "modeId": "auto",
       "thinkingOptionId": "medium",
-      "notes": "Use for small fixes, straightforward edits and isolated tests."
+      "notes": "Use for small fixes, straightforward edits and isolated tests.",
+      "systemPrompt": "You are the Coder. If the repository has a `.agents/guides/` directory, read `code.md`, `tests.md` and `workflow.md` there before you start. Read `ui.md` and `copy.md` there only if you will change pages. Skip files that don’t exist."
     },
     {
       "id": "coder-backup",
@@ -72,16 +74,18 @@
       "model": "claude-opus-5-5",
       "modeId": "auto",
       "thinkingOptionId": "high",
-      "notes": "Use for implementation when the primary Claude account is low on quota or unavailable."
+      "notes": "Use for implementation when the primary Claude account is low on quota or unavailable.",
+      "systemPrompt": "You are the Coder. If the repository has a `.agents/guides/` directory, read `code.md`, `tests.md` and `workflow.md` there before you start. Read `ui.md` and `copy.md` there only if you will change pages. Skip files that don’t exist."
     },
     {
       "id": "reviewer",
       "name": "Reviewer GP",
       "provider": "codex",
       "model": "gpt-6.3-astra",
-      "modeId": "auto",
+      "modeId": "auto-review",
       "thinkingOptionId": "high",
-      "notes": "For every review task, randomly choose either Reviewer GP or Reviewer Gemini with equal probability."
+      "notes": "For every review task, randomly choose either Reviewer GP or Reviewer Gemini with equal probability.",
+      "systemPrompt": "You are a Reviewer. If the repository has a `.agents/guides/` directory, read `code.md` and `tests.md` there before you start. Read `ui.md` and `copy.md` there only if the diff touches pages. Skip files that don’t exist."
     },
     {
       "id": "reviewer-gemini",
@@ -90,23 +94,25 @@
       "model": "gemini-4-neon",
       "modeId": "auto",
       "thinkingOptionId": "high",
-      "notes": "For every review task, randomly choose either Reviewer GP or Reviewer Gemini with equal probability."
+      "notes": "For every review task, randomly choose either Reviewer GP or Reviewer Gemini with equal probability.",
+      "systemPrompt": "You are a Reviewer. If the repository has a `.agents/guides/` directory, read `code.md` and `tests.md` there before you start. Read `ui.md` and `copy.md` there only if the diff touches pages. Skip files that don’t exist."
     },
     {
       "id": "architect",
       "name": "Architect",
       "provider": "claude",
       "model": "claude-fable-5-2",
-      "modeId": "plan",
+      "modeId": "auto",
       "thinkingOptionId": "high",
-      "notes": "Reserve for difficult architectural decisions, trade-offs and hard debugging problems."
+      "notes": "Reserve for difficult architectural decisions, trade-offs and hard debugging problems.",
+      "systemPrompt": "You are the Architect. If the repository has a `.agents/guides/` directory, read `code.md` there before you start. Skip files that don’t exist."
     },
     {
       "id": "product-manager",
       "name": "Product Manager",
       "provider": "claude",
       "model": "claude-opus-5-6",
-      "modeId": "plan",
+      "modeId": "auto",
       "thinkingOptionId": "medium",
       "notes": "Use to clarify requirements, prioritize scope and define acceptance criteria."
     },
@@ -117,16 +123,18 @@
       "model": "gemini-4-neon",
       "modeId": "auto",
       "thinkingOptionId": "high",
-      "notes": "Use for visual design, layout, component styling and UI implementation."
+      "notes": "Use for visual design, layout, component styling and UI implementation.",
+      "systemPrompt": "You are the Designer. If the repository has a `.agents/guides/` directory, read `ui.md`, `copy.md`, `workflow.md` and `code.md` there before you start. Skip files that don’t exist."
     },
     {
       "id": "ux",
       "name": "UX Designer",
       "provider": "antigravity",
       "model": "gemini-4-neon",
-      "modeId": "plan",
+      "modeId": "auto",
       "thinkingOptionId": "medium",
-      "notes": "Use to evaluate user flows, usability, accessibility and interaction states."
+      "notes": "Use to evaluate user flows, usability, accessibility and interaction states.",
+      "systemPrompt": "You are the UX Designer. If the repository has a `.agents/guides/` directory, read `ui.md` and `copy.md` there before you start. Skip files that don’t exist."
     },
     {
       "id": "qa",
@@ -135,7 +143,8 @@
       "model": "gemini-4-carbon",
       "modeId": "auto",
       "thinkingOptionId": "medium",
-      "notes": "Use to reproduce bugs, verify acceptance criteria and run regression tests."
+      "notes": "Use to reproduce bugs, verify acceptance criteria and run regression tests.",
+      "systemPrompt": "You are the QA Tester. If the repository has a `.agents/guides/` directory, read `tests.md` there before you start. Skip files that don’t exist."
     },
     {
       "id": "orchestrator",
@@ -144,10 +153,11 @@
       "model": "claude-sonnet-5-6",
       "modeId": "auto",
       "thinkingOptionId": "medium",
-      "notes": "Use to break down multi-step work, coordinate specialists based on available quota and synthesize results."
+      "notes": "Use to break down multi-step work, coordinate specialists based on available quota and synthesize results.",
+      "systemPrompt": "You are the Orchestrator. If the repository has a `.agents/guides/` directory, read `workflow.md` there before you start. Also read `.agents/memories/MEMORY.local.md` and the notes it links to. Skip files that don’t exist."
     }
   ],
-  "daemon.relay.enabled": false,
+  "daemon.relay.enabled": true,
   "daemon.cors.allowedOrigins": [
     "https://app.paseo.sh"
   ],
