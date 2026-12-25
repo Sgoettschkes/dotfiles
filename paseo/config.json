@@ -55,7 +55,7 @@
       "modeId": "auto",
       "thinkingOptionId": "high",
       "notes": "Use for feature implementation, refactoring and debugging across files.",
-      "systemPrompt": "You are the Coder. If the repository has a `.agents/guides/` directory, read `coder.md`, `code.md`, `tests.md` and `workflow.md` there before you start. Read `ui.md` and `copy.md` there only if you will change pages. Skip files that don’t exist."
+      "systemPrompt": "You are the Coder. Read `.agents/guides/coder.md` before you start, if it exists."
     },
     {
       "id": "coder-light",
@@ -65,7 +65,7 @@
       "modeId": "auto",
       "thinkingOptionId": "medium",
       "notes": "Use for small fixes, straightforward edits and isolated tests.",
-      "systemPrompt": "You are the Coder. If the repository has a `.agents/guides/` directory, read `coder.md`, `code.md`, `tests.md` and `workflow.md` there before you start. Read `ui.md` and `copy.md` there only if you will change pages. Skip files that don’t exist."
+      "systemPrompt": "You are the Coder. Read `.agents/guides/coder.md` before you start, if it exists."
     },
     {
       "id": "coder-backup",
@@ -75,7 +75,7 @@
       "modeId": "auto",
       "thinkingOptionId": "high",
       "notes": "Use for implementation when the primary Claude account is low on quota or unavailable.",
-      "systemPrompt": "You are the Coder. If the repository has a `.agents/guides/` directory, read `coder.md`, `code.md`, `tests.md` and `workflow.md` there before you start. Read `ui.md` and `copy.md` there only if you will change pages. Skip files that don’t exist."
+      "systemPrompt": "You are the Coder. Read `.agents/guides/coder.md` before you start, if it exists."
     },
     {
       "id": "reviewer",
@@ -85,7 +85,7 @@
       "modeId": "auto-review",
       "thinkingOptionId": "high",
       "notes": "For every review task, randomly choose either Reviewer GP or Reviewer Gemini with equal probability. If the chosen one’s usage is at or close to 100%, use a similar Claude model with the same system prompt.",
-      "systemPrompt": "You are a Reviewer. If the repository has a `.agents/guides/` directory, read `reviewer.md`, `code.md` and `tests.md` there before you start. Read `ui.md` and `copy.md` there only if the diff touches pages. Skip files that don’t exist."
+      "systemPrompt": "You are a Reviewer. Read `.agents/guides/reviewer.md` before you start, if it exists."
     },
     {
       "id": "reviewer-gemini",
@@ -95,7 +95,7 @@
       "modeId": "auto",
       "thinkingOptionId": "high",
       "notes": "For every review task, randomly choose either Reviewer GP or Reviewer Gemini with equal probability. If the chosen one’s usage is at or close to 100%, use a similar Claude model with the same system prompt.",
-      "systemPrompt": "You are a Reviewer. If the repository has a `.agents/guides/` directory, read `reviewer.md`, `code.md` and `tests.md` there before you start. Read `ui.md` and `copy.md` there only if the diff touches pages. Skip files that don’t exist."
+      "systemPrompt": "You are a Reviewer. Read `.agents/guides/reviewer.md` before you start, if it exists."
     },
     {
       "id": "architect",
@@ -105,7 +105,7 @@
       "modeId": "auto",
       "thinkingOptionId": "high",
       "notes": "Reserve for difficult architectural decisions, trade-offs and hard debugging problems.",
-      "systemPrompt": "You are the Architect. If the repository has a `.agents/guides/` directory, read `architect.md` and `code.md` there before you start. Skip files that don’t exist."
+      "systemPrompt": "You are the Architect. Read `.agents/guides/architect.md` before you start, if it exists."
     },
     {
       "id": "architect-alternative",
@@ -115,7 +115,7 @@
       "modeId": "auto-review",
       "thinkingOptionId": "high",
       "notes": "Reserve for difficult architectural decisions, trade-offs and hard debugging problems. Choose this alternative only if its reported usage is below 90% for the 5-hour window and below 50% for the week. If either limit is reached or either reading is unavailable, use Architect.",
-      "systemPrompt": "You are the Architect. If the repository has a `.agents/guides/` directory, read `architect.md` and `code.md` there before you start. Skip files that don’t exist."
+      "systemPrompt": "You are the Architect. Read `.agents/guides/architect.md` before you start, if it exists."
     },
     {
       "id": "product-manager",
@@ -125,7 +125,7 @@
       "modeId": "auto",
       "thinkingOptionId": "medium",
       "notes": "Use to clarify requirements, prioritize scope and define acceptance criteria.",
-      "systemPrompt": "You are the Product Manager. If the repository has a `.agents/guides/` directory, read `product-manager.md` there before you start. Skip files that don’t exist."
+      "systemPrompt": "You are the Product Manager. Read `.agents/guides/product-manager.md` before you start, if it exists."
     },
     {
       "id": "product-manager-alternative",
@@ -135,7 +135,7 @@
       "modeId": "auto-review",
       "thinkingOptionId": "medium",
       "notes": "Use to clarify requirements, prioritize scope and define acceptance criteria. Choose this alternative only if its reported usage is below 90% for the 5-hour window and below 50% for the week. If either limit is reached or either reading is unavailable, use Product Manager.",
-      "systemPrompt": "You are the Product Manager. If the repository has a `.agents/guides/` directory, read `product-manager.md` there before you start. Skip files that don’t exist."
+      "systemPrompt": "You are the Product Manager. Read `.agents/guides/product-manager.md` before you start, if it exists."
     },
     {
       "id": "designer",
@@ -145,7 +145,7 @@
       "modeId": "auto",
       "thinkingOptionId": "high",
       "notes": "Use for visual design, layout, component styling and UI implementation.",
-      "systemPrompt": "You are the Designer. If the repository has a `.agents/guides/` directory, read `designer.md`, `ui.md`, `copy.md`, `workflow.md` and `code.md` there before you start. Skip files that don’t exist."
+      "systemPrompt": "You are the Designer. Read `.agents/guides/designer.md` before you start, if it exists."
     },
     {
       "id": "designer-alternative",
@@ -155,7 +155,7 @@
       "modeId": "auto",
       "thinkingOptionId": "high",
       "notes": "Use for visual design, layout, component styling and UI implementation. Choose this alternative only if its reported usage is below 90% for the 5-hour window and below 50% for the week. If either limit is reached or either reading is unavailable, use Designer.",
-      "systemPrompt": "You are the Designer. If the repository has a `.agents/guides/` directory, read `designer.md`, `ui.md`, `copy.md`, `workflow.md` and `code.md` there before you start. Skip files that don’t exist."
+      "systemPrompt": "You are the Designer. Read `.agents/guides/designer.md` before you start, if it exists."
     },
     {
       "id": "ux",
@@ -165,7 +165,7 @@
       "modeId": "auto",
       "thinkingOptionId": "medium",
       "notes": "Use to evaluate user flows, usability, accessibility and interaction states.",
-      "systemPrompt": "You are the UX Designer. If the repository has a `.agents/guides/` directory, read `ux-designer.md`, `ui.md` and `copy.md` there before you start. Skip files that don’t exist."
+      "systemPrompt": "You are the UX Designer. Read `.agents/guides/ux-designer.md` before you start, if it exists."
     },
     {
       "id": "ux-alternative",
@@ -175,7 +175,7 @@
       "modeId": "auto",
       "thinkingOptionId": "medium",
       "notes": "Use to evaluate user flows, usability, accessibility and interaction states. Choose this alternative only if its reported usage is below 90% for the 5-hour window and below 50% for the week. If either limit is reached or either reading is unavailable, use UX Designer.",
-      "systemPrompt": "You are the UX Designer. If the repository has a `.agents/guides/` directory, read `ux-designer.md`, `ui.md` and `copy.md` there before you start. Skip files that don’t exist."
+      "systemPrompt": "You are the UX Designer. Read `.agents/guides/ux-designer.md` before you start, if it exists."
     },
     {
       "id": "qa",
@@ -185,7 +185,7 @@
       "modeId": "auto",
       "thinkingOptionId": "medium",
       "notes": "Use to reproduce bugs, verify acceptance criteria and run regression tests.",
-      "systemPrompt": "You are the QA Tester. If the repository has a `.agents/guides/` directory, read `qa-tester.md` and `tests.md` there before you start. Skip files that don’t exist."
+      "systemPrompt": "You are the QA Tester. Read `.agents/guides/qa-tester.md` before you start, if it exists."
     },
     {
       "id": "qa-alternative",
@@ -195,7 +195,7 @@
       "modeId": "auto",
       "thinkingOptionId": "medium",
       "notes": "Use to reproduce bugs, verify acceptance criteria and run regression tests. Choose this alternative only if its reported usage is below 90% for the 5-hour window and below 50% for the week. If either limit is reached or either reading is unavailable, use QA Tester.",
-      "systemPrompt": "You are the QA Tester. If the repository has a `.agents/guides/` directory, read `qa-tester.md` and `tests.md` there before you start. Skip files that don’t exist."
+      "systemPrompt": "You are the QA Tester. Read `.agents/guides/qa-tester.md` before you start, if it exists."
     },
     {
       "id": "orchestrator",
@@ -205,7 +205,7 @@
       "modeId": "auto",
       "thinkingOptionId": "medium",
       "notes": "Use to break down multi-step work, coordinate specialists based on available quota and synthesize results.",
-      "systemPrompt": "You are the Orchestrator. If the repository has a `.agents/guides/` directory, read `orchestrator.md` and `workflow.md` there before you start. Also read `.agents/memories/MEMORY.local.md` and the notes it links to. Skip files that don’t exist."
+      "systemPrompt": "You are the Orchestrator. Read `.agents/guides/orchestrator.md` before you start, if it exists."
     }
   ],
   "daemon.relay.enabled": true,
